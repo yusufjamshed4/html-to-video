@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>YJ VideoForge v4 — Silent Real HTML Video Recorder | Yusuf Jamshed</title>
+<title>YJ VideoForge v5 — Real HTML Audio/Video Duration Sync | Yusuf Jamshed</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@ body::after{
 
 .wrap{max-width:1260px;margin:0 auto;padding:0 16px}
 
-.hero{padding:32px 0 22px;text-align:center}
+.hero{padding:30px 0 20px;text-align:center}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;
   font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--green);
@@ -78,13 +78,13 @@ body::after{
 }
 .hero h1{
   margin:12px 0 10px;font-family:'Orbitron',sans-serif;
-  font-size:clamp(23px,5vw,42px);font-weight:900;line-height:1.08;
+  font-size:clamp(22px,5vw,40px);font-weight:900;line-height:1.08;
 }
 .hero h1 span{
   background:linear-gradient(90deg,var(--cyan),var(--green));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(13.5px,2vw,16px)}
+.hero p{max-width:740px;margin:0 auto;color:var(--muted);font-size:clamp(13.5px,2vw,16px)}
 
 .studio{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;padding-bottom:50px}
 @media(max-width:960px){.studio{grid-template-columns:1fr}}
@@ -103,11 +103,11 @@ body::after{
 .num{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted)}
 
 .dropzone{
-  border:2px dashed rgba(0,229,255,.3);border-radius:14px;padding:24px 16px;text-align:center;
+  border:2px dashed rgba(0,229,255,.3);border-radius:14px;padding:22px 16px;text-align:center;
   cursor:pointer;background:rgba(0,229,255,.03);transition:.3s;
 }
 .dropzone:hover,.dropzone.drag{border-color:var(--cyan);background:rgba(0,229,255,.09)}
-.dz-icon{font-size:30px;color:var(--cyan);margin-bottom:6px}
+.dz-icon{font-size:28px;color:var(--cyan);margin-bottom:6px}
 .dz-title{font-weight:700;font-size:15px}
 .dz-sub{color:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace;margin-top:4px}
 .dz-file{
@@ -118,7 +118,7 @@ body::after{
 .dz-file.show{display:inline-block}
 
 textarea{
-  width:100%;min-height:70px;margin-top:10px;padding:10px 12px;border-radius:10px;
+  width:100%;min-height:68px;margin-top:10px;padding:10px 12px;border-radius:10px;
   border:1px solid var(--border);background:rgba(4,9,18,.85);color:var(--text);
   font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;resize:vertical;
 }
@@ -151,9 +151,10 @@ textarea{
 .timing-box{
   padding:12px;border-radius:12px;background:rgba(0,255,163,.05);
   border:1px solid rgba(0,255,163,.22);margin-bottom:12px;
-  font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--green);line-height:1.55;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--green);line-height:1.6;
 }
 .timing-box b{color:#fff;font-size:13px}
+.timing-box .warn{color:var(--amber)}
 
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
@@ -182,6 +183,11 @@ input[type=range]::-moz-range-thumb{
   box-shadow:0 10px 34px rgba(255,61,129,.4);margin-top:9px;
 }
 .btn.mini{padding:10px;font-size:12px;margin-top:9px;border-radius:10px}
+.btn.sync-btn{
+  padding:9px;font-size:11.5px;margin-bottom:12px;border-radius:10px;
+  background:rgba(0,229,255,.12);color:var(--cyan);border:1px solid var(--border2);
+  box-shadow:none;
+}
 
 .stage-wrap{
   border-radius:16px;overflow:hidden;border:1px solid var(--border);
@@ -256,7 +262,6 @@ footer{
 }
 #toast.show{transform:translate(-50%,0)}
 
-/* Offscreen exact-size recording iframe — invisible, no live preview */
 #recordIframe{
   position:fixed;left:-99999px;top:0;border:none;pointer-events:none;
   opacity:0;background:#000;
@@ -271,8 +276,8 @@ footer{
   <div class="brand">
     <div class="logo">YJ</div>
     <div>
-      <div class="brand-name">VIDEOFORGE v4</div>
-      <div class="brand-sub">SILENT REAL HTML RECORDER</div>
+      <div class="brand-name">VIDEOFORGE v5</div>
+      <div class="brand-sub">AUDIO DURATION SYNC ENGINE</div>
     </div>
   </div>
   <nav class="links">
@@ -284,9 +289,9 @@ footer{
 <main class="wrap">
 
   <section class="hero">
-    <div class="hero-badge">◈ DEVELOPED BY YUSUF JAMSHED · NO LIVE PREVIEW · SILENT RECORD</div>
-    <h1>Direct <span>Real HTML</span> → Clean Video File</h1>
-    <p>Koi live preview nahi, koi live aawaz nahi. Jo HTML upload karenge wahi scene parde ke peeche silently record hoga aur aapko download ke liye crystal-clear video milegi.</p>
+    <div class="hero-badge">◈ DEVELOPED BY YUSUF JAMSHED · EXACT MEDIA DURATION PROBE</div>
+    <h1>Detect Exact <span>7:30 Audio / Video</span> Runtime</h1>
+    <p>Ab engine HTML ke andar ke audio/video ka actual duration (jaise 7 min 30 sec = 450s) bina aawaz nikale detect karta hai aur usi hisab se poori video record karta hai.</p>
   </section>
 
   <section class="studio">
@@ -300,7 +305,7 @@ footer{
         <div class="dropzone" id="dropzone">
           <div class="dz-icon">⬆</div>
           <div class="dz-title">Drop HTML file or tap to browse</div>
-          <div class="dz-sub">.html / .htm — no live playback on upload</div>
+          <div class="dz-sub">.html / .htm — silently probes audio/video length</div>
           <div class="dz-file" id="dzFile"></div>
           <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
         </div>
@@ -310,19 +315,21 @@ footer{
 
       <!-- 2. Timing -->
       <div class="card">
-        <div class="card-title"><span class="dot"></span> Step 02 · Timing (HTML Runtime) <span class="num">// TIMING</span></div>
+        <div class="card-title"><span class="dot"></span> Step 02 · Timing (Exact Runtime) <span class="num">// TIMING</span></div>
 
         <div class="field">
           <label>Timing Mode</label>
           <div class="seg" id="timingSeg">
-            <button data-mode="auto" class="active">⚡ Auto: HTML Jitna Chalega</button>
+            <button data-mode="auto" class="active">⚡ Auto: HTML/Media Jitna Chalega</button>
             <button data-mode="manual">✋ Manual Time</button>
           </div>
         </div>
 
         <div class="timing-box" id="timingInfo">
-          ◈ HTML load karein — engine detect karega ki code kitni der chalega.
+          ◈ HTML load karein — engine audio/video ka actual duration detect karega.
         </div>
+
+        <button class="btn sync-btn" id="resyncBtn">🔄 RE-DETECT HTML AUDIO DURATION</button>
 
         <div class="field">
           <label>Duration <span class="range-val" id="durVal">00:15</span></label>
@@ -364,7 +371,7 @@ footer{
         </div>
 
         <div class="field">
-          <label>Audio — Silent Recording (Speaker par nahi bajega)</label>
+          <label>Audio — Silent Capture (Speaker par nahi bajega)</label>
           <div class="seg" id="audioSeg">
             <button data-audio="html" class="active">🔊 HTML Audio</button>
             <button data-audio="soft">🎵 Soft Studio Pad</button>
@@ -385,7 +392,7 @@ footer{
 
     </div>
 
-    <!-- RIGHT COLUMN: NO LIVE IFRAME MONITOR -->
+    <!-- RIGHT COLUMN -->
     <div style="display:flex;flex-direction:column;gap:16px">
 
       <div class="card">
@@ -394,9 +401,8 @@ footer{
         <div class="stage-wrap" id="stageWrap">
           <div class="stage-empty" id="stageEmpty">
             ◈ <b>Silent Mode Ready</b><br>
-            Live preview system hata diya gaya hai.<br>
-            HTML upload karein aur <span class="ok">RECORD</span> dabayein —<br>
-            asli scene yahan record hote hue dikhega.
+            HTML upload karein — engine audio/video ka exact duration (e.g. 07:30) detect karega.<br>
+            <span class="ok">RECORD</span> dabate hi asli scene record hoga.
           </div>
           <canvas id="stage"></canvas>
         </div>
@@ -418,9 +424,9 @@ footer{
       <div class="card">
         <div class="card-title"><span class="dot"></span> Engine Status <span class="num">// SYSTEM</span></div>
         <div class="timing-box" style="color:var(--cyan);background:rgba(0,229,255,.05);border-color:rgba(0,229,255,.22)">
-          ◈ <b>Silent Offscreen Capture</b> · Zero Speaker Output<br>
-          ◈ Exact 1:1 Resolution (No Black Bars)<br>
-          ◈ Codec: <b>VP8 + Opus</b> · 30fps Canvas + Live Canvas Overlay
+          ◈ <b>Silent Media Metadata Probe</b> (Audio/Video duration sync)<br>
+          ◈ Exact 1:1 Resolution (No black bars)<br>
+          ◈ Codec: <b>VP8 + Opus</b> · 30fps Live Canvas Overlay
         </div>
       </div>
 
@@ -429,7 +435,7 @@ footer{
 </main>
 
 <footer>
-  <div class="foot-brand">YJ VIDEOFORGE v4</div>
+  <div class="foot-brand">YJ VIDEOFORGE v5</div>
   <div class="foot-links">
     <a href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">▶ youtube.com/@yusufjamshed</a>
     <a href="mailto:yusufjamshed4@gmail.com">✉ yusufjamshed4@gmail.com</a>
@@ -452,18 +458,18 @@ function toast(msg, ms){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._t);
-  t._t = setTimeout(()=>t.classList.remove('show'), ms || 3400);
+  t._t = setTimeout(()=>t.classList.remove('show'), ms || 3600);
 }
 
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 function fmtTime(sec){
-  sec = Math.max(0, Math.floor(sec));
+  sec = Math.max(0, Math.round(sec));
   const m = Math.floor(sec / 60), s = sec % 60;
   return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
 }
 
 /* ------------------------------------------------------------
-   1. PAGE 3D BACKGROUND (pauses during recording)
+   1. PAGE 3D BACKGROUND
 ------------------------------------------------------------ */
 let bgPaused = false;
 (function bg3D(){
@@ -478,7 +484,7 @@ let bgPaused = false;
   }
   addEventListener('resize', resize);
   resize();
-  const pts = Array.from({length: 65}, () => ({
+  const pts = Array.from({length: 60}, () => ({
     x: (Math.random()-.5)*2200,
     y: (Math.random()-.5)*2200,
     z: Math.random()*1500,
@@ -514,20 +520,23 @@ let bgPaused = false;
 const state = {
   rawHTML: '',
   title: '',
+  staticSeconds: 15,
+  mediaSeconds: 0,     // actual audio/video duration in seconds
   autoSeconds: 15,
   manualSeconds: 15,
   timingMode: 'auto',
   ratio: '16:9',
   audioMode: 'html',
   customAudioFile: null,
-  detectedAudioSrc: '',
   rendering: false,
   cancel: false,
   lastSnap: null,
   snapBusy: false,
   snapFailed: false,
   lastSnapTime: -999,
-  wakeLock: null
+  wakeLock: null,
+  runtimeTotal: 15,
+  probeToken: 0
 };
 
 const RATIOS = {
@@ -546,7 +555,7 @@ const timingInfo = $('timingInfo');
 const offscreenSnap = document.createElement('canvas');
 
 /* ------------------------------------------------------------
-   3. FILE LOAD & RUNTIME ANALYZER (No live iframe loading!)
+   3. FILE LOAD & DEEP SILENT MEDIA PROBE
 ------------------------------------------------------------ */
 dropzone.addEventListener('click', () => fileInput.click());
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
@@ -579,23 +588,401 @@ $('loadCodeBtn').addEventListener('click', () => {
   loadHTML(code, 'pasted.html');
 });
 
-/* Bridge injected into HTML:
-   - Redirects all WebAudio / <audio> / <video> output into MediaStreamDestination ONLY (never to speakers!)
-   - Captures runtime max timer
-*/
+/* Extract all potential audio/video URLs from HTML without executing scripts */
+function extractMediaSources(html){
+  const urls = new Set();
+  const regexes = [
+    /<audio[^>]+src=["']([^"']+)["']/gi,
+    /<video[^>]+src=["']([^"']+)["']/gi,
+    /<source[^>]+src=["']([^"']+\.(?:mp3|wav|ogg|m4a|aac|mp4|webm)[^"']*)["']/gi,
+    /new\s+Audio\s*\(\s*["']([^"']+)["']/gi,
+    /(?:audio|bgAudio|recitation|quranAudio|music)\.src\s*=\s*["']([^"']+)["']/gi,
+    /["'](https?:\/\/[^"']+\.(?:mp3|wav|ogg|m4a|aac)(?:\?[^"']*)?)["']/gi,
+    /["'](data:audio\/[^"']+)["']/gi
+  ];
+  for (const rx of regexes){
+    let m;
+    while ((m = rx.exec(html)) !== null){
+      const u = m[1].replace(/\\\//g, '/');
+      if (u && u.length > 5) urls.add(u);
+    }
+  }
+  return Array.from(urls).slice(0, 6);
+}
+
+/* Silently get duration of a media URL via preload=metadata & muted */
+function probeMediaUrlDuration(url){
+  return new Promise(resolve => {
+    if (!url) return resolve(0);
+    const a = document.createElement('audio');
+    a.preload = 'metadata';
+    a.muted = true;
+    let done = false;
+    const finish = d => {
+      if (done) return;
+      done = true;
+      a.onloadedmetadata = null;
+      a.onerror = null;
+      a.src = '';
+      resolve(isFinite(d) && d > 1 ? d : 0);
+    };
+    a.onloadedmetadata = () => finish(a.duration);
+    a.onerror = () => finish(0);
+    a.src = url;
+    setTimeout(() => finish(a.duration), 2800);
+  });
+}
+
+/* Analyze static timeline + silently probe media metadata */
+async function analyzeHTMLDeep(html){
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  doc.querySelectorAll('script,style,noscript').forEach(n => n.remove());
+  const text = (doc.body?.textContent || '').replace(/\s+/g, ' ').trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const readSec = Math.round(words / 2.0);
+
+  const styleText = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).join('\n');
+  let maxCssSec = 0, m;
+  const animRegex = /animation(?:-duration)?\s*:\s*([^;{}]+)/gi;
+  while ((m = animRegex.exec(styleText)) !== null){
+    const dm = m[1].match(/(\d+(?:\.\d+)?)(m?s)/i);
+    if (dm){
+      let v = parseFloat(dm[1]);
+      if (dm[2].toLowerCase() === 'ms') v /= 1000;
+      if (v > maxCssSec && v < 1800) maxCssSec = v;
+    }
+  }
+
+  let maxJsSec = 0;
+  const stRegex = /setTimeout\s*\([^,]+,\s*(\d+)/gi;
+  while ((m = stRegex.exec(html)) !== null){
+    const v = parseInt(m[1], 10) / 1000;
+    if (v > maxJsSec && v <= 1500) maxJsSec = v;
+  }
+  const durVarRegex = /(?:totalDuration|TOTAL_DURATION|VIDEO_DURATION|TOTAL_TIME|totalTime|DURATION|duration|seconds)\s*[:=]\s*(\d+)/gi;
+  while ((m = durVarRegex.exec(html)) !== null){
+    let v = parseInt(m[1], 10);
+    if (/ms/i.test(m[0]) && v > 100) v /= 1000;
+    if (v > maxJsSec && v <= 1500) maxJsSec = v;
+  }
+
+  // Check static data-duration attribute
+  let attrSec = 0;
+  const attrMatch = html.match(/data-duration=["']?(\d+(?:\.\d+)?)/i);
+  if (attrMatch){
+    const v = parseFloat(attrMatch[1]);
+    if (v > attrSec && v <= 1500) attrSec = v;
+  }
+
+  // Silent probe of actual audio/video URLs
+  const urls = extractMediaSources(html);
+  let mediaSec = 0;
+  let mediaUrl = '';
+  for (const u of urls){
+    const d = await probeMediaUrlDuration(u);
+    if (d > mediaSec){
+      mediaSec = d;
+      mediaUrl = u.slice(0, 60);
+    }
+  }
+
+  const staticEst = clamp(
+    Math.round(Math.max(readSec + Math.round(maxCssSec * 0.5), maxCssSec, maxJsSec, attrSec, 12)),
+    5, 1500
+  );
+  const mediaDur = mediaSec > 2 ? clamp(Math.round(mediaSec), 5, 1500) : 0;
+
+  let finalAuto = staticEst;
+  let source = 'Text + CSS Cycle';
+  if (mediaDur >= 5){
+    finalAuto = mediaDur;
+    source = 'Audio/Video Duration (' + mediaUrl + ')';
+  } else if (maxJsSec >= 10){
+    finalAuto = clamp(Math.round(maxJsSec), 5, 1500);
+    source = 'JS Timeline';
+  }
+
+  return {
+    staticSeconds: staticEst,
+    mediaSeconds: mediaDur,
+    autoSeconds: finalAuto,
+    readSec: Math.round(readSec),
+    maxCssSec: Math.round(maxCssSec),
+    maxJsSec: Math.round(maxJsSec),
+    attrSec: Math.round(attrSec),
+    words,
+    source,
+    urlsCount: urls.length
+  };
+}
+
+/* Also probe live running iframe before/during recording */
+async function probeLiveIframeDuration(timeoutMs){
+  const iwin = recordIframe.contentWindow;
+  const idoc = recordIframe.contentDocument;
+  if (!iwin || !idoc) return 0;
+
+  let best = 0;
+  const mediaEls = [];
+  try {
+    idoc.querySelectorAll('audio, video').forEach(el => mediaEls.push(el));
+    if (Array.isArray(iwin.__yjAudioList)){
+      iwin.__yjAudioList.forEach(el => {
+        if (el && !mediaEls.includes(el)) mediaEls.push(el);
+      });
+    }
+  } catch(e){}
+
+  const checkEl = el => new Promise(resolve => {
+    if (!el) return resolve(0);
+    const d0 = el.duration;
+    if (isFinite(d0) && d0 > 1) return resolve(d0);
+    let done = false;
+    const finish = d => {
+      if (done) return; done = true;
+      try { el.removeEventListener('loadedmetadata', onMeta); } catch(e){}
+      resolve(isFinite(d) && d > 1 ? d : 0);
+    };
+    const onMeta = () => finish(el.duration);
+    try {
+      el.addEventListener('loadedmetadata', onMeta);
+      if (el.preload === 'none') el.preload = 'metadata';
+      if (el.readyState === 0 && (el.src || el.currentSrc)){
+        el.muted = true; // silent probe
+        el.load();
+      }
+    } catch(e){}
+    setTimeout(() => finish(el.duration), timeoutMs || 2200);
+  });
+
+  const results = await Promise.all(mediaEls.slice(0, 6).map(checkEl));
+  results.forEach(d => { if (d > best) best = d; });
+
+  // Check common global JS variables inside iframe
+  const vars = ['audio','bgAudio','recitation','quranAudio','player','video','sound'];
+  for (const name of vars){
+    try {
+      const val = iwin.eval(`(typeof ${name} !== "undefined" && ${name} && typeof ${name}.duration === "number") ? ${name}.duration : 0`);
+      if (isFinite(val) && val > best) best = val;
+    } catch(e){}
+  }
+  const durVars = ['totalDuration','TOTAL_DURATION','VIDEO_DURATION','totalTime','DURATION'];
+  for (const name of durVars){
+    try {
+      const val = iwin.eval(`(typeof ${name} !== "undefined") ? Number(${name}) : 0`);
+      if (isFinite(val) && val > 0){
+        best = Math.max(best, val > 10000 ? val / 1000 : val);
+      }
+    } catch(e){}
+  }
+
+  return best;
+}
+
+function loadHTML(html, filename){
+  state.rawHTML = html;
+  state.lastSnap = null;
+  state.snapFailed = false;
+  state.lastSnapTime = -999;
+  state.mediaSeconds = 0;
+  state.probeToken++;
+
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  state.title = (parsed.querySelector('title')?.textContent || '').trim();
+
+  if (!$('vName').value){
+    $('vName').value = state.title || filename.replace(/\.html?$/i, '');
+  }
+
+  timingInfo.innerHTML = `◈ <b>Probing HTML audio/video duration silently…</b><br>Please wait 2 seconds…`;
+
+  const token = state.probeToken;
+  analyzeHTMLDeep(html).then(info => {
+    if (token !== state.probeToken) return;
+
+    state.staticSeconds = info.staticSeconds;
+    state.mediaSeconds = info.mediaSeconds;
+    state.autoSeconds = info.autoSeconds;
+
+    renderTimingInfo(info);
+
+    if (state.timingMode === 'auto'){
+      setDurationUI(info.autoSeconds);
+    }
+
+    stageEmpty.innerHTML =
+      `◈ <b>HTML Loaded (Silent Mode)</b><br>` +
+      `File: ${filename}<br>` +
+      `Detected Duration: <span class="ok">${fmtTime(info.autoSeconds)}</span> (${info.autoSeconds}s)<br>` +
+      `Live playback band hai. <span class="ok">RECORD</span> dabate hi scene record hoga.`;
+
+    $('generateBtn').disabled = false;
+    toast('✅ Exact Duration Synced: ' + fmtTime(info.autoSeconds));
+  });
+}
+
+function renderTimingInfo(info){
+  let lines = [];
+  if (info.mediaSeconds >= 5){
+    lines.push(`◈ <b>Actual Audio/Video Duration: ${fmtTime(info.mediaSeconds)} (${info.mediaSeconds}s)</b>`);
+  } else {
+    lines.push(`◈ <b>Detected HTML Runtime: ${fmtTime(info.autoSeconds)} (${info.autoSeconds}s)</b>`);
+    if (info.staticSeconds !== info.autoSeconds){
+      lines.push(`Static Text/CSS Estimate: ${fmtTime(info.staticSeconds)}`);
+    }
+  }
+  lines.push(`Source: ${info.source}`);
+  lines.push(`Words: ${info.words} · CSS: ${info.maxCssSec}s · JS: ${info.maxJsSec}s · Media URLs: ${info.urlsCount}`);
+  timingInfo.innerHTML = lines.join('<br>');
+}
+
+/* Re-probe button */
+$('resyncBtn').addEventListener('click', async () => {
+  if (!state.rawHTML){ toast('⚠ Pehle HTML load karein'); return; }
+  timingInfo.innerHTML = `◈ <b>Re-detecting exact audio/video duration…</b>`;
+  const info = await analyzeHTMLDeep(state.rawHTML);
+  state.staticSeconds = info.staticSeconds;
+  state.mediaSeconds = info.mediaSeconds;
+  state.autoSeconds = info.autoSeconds;
+  renderTimingInfo(info);
+  if (state.timingMode === 'auto') setDurationUI(info.autoSeconds);
+  toast('🔄 Synced: ' + fmtTime(info.autoSeconds));
+});
+
+/* ------------------------------------------------------------
+   4. UI CONTROLS
+------------------------------------------------------------ */
+function setDurationUI(sec){
+  sec = clamp(Math.round(sec), 5, 1500);
+  state.manualSeconds = sec;
+  durRange.value = sec;
+  minInput.value = Math.floor(sec / 60);
+  secInput.value = sec % 60;
+  durVal.textContent = fmtTime(sec);
+}
+
+$('timingSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('timingSeg').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.timingMode = btn.dataset.mode;
+  if (state.timingMode === 'auto'){
+    setDurationUI(state.autoSeconds);
+    toast('⚡ Auto Mode: ' + fmtTime(state.autoSeconds) + ' set');
+  } else {
+    toast('✋ Manual Mode active');
+  }
+});
+
+durRange.addEventListener('input', () => {
+  setDurationUI(parseInt(durRange.value, 10));
+  if (state.timingMode === 'auto'){
+    state.timingMode = 'manual';
+    [...$('timingSeg').children].forEach(b => b.classList.toggle('active', b.dataset.mode === 'manual'));
+  }
+});
+
+minInput.addEventListener('input', () => {
+  const m = clamp(parseInt(minInput.value || 0, 10), 0, 25);
+  const s = clamp(parseInt(secInput.value || 0, 10), 0, 59);
+  setDurationUI(Math.max(5, m * 60 + s));
+});
+secInput.addEventListener('input', () => {
+  const m = clamp(parseInt(minInput.value || 0, 10), 0, 25);
+  const s = clamp(parseInt(secInput.value || 0, 10), 0, 59);
+  setDurationUI(Math.max(5, m * 60 + s));
+});
+
+$('ratioSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('ratioSeg').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.ratio = btn.dataset.ratio;
+});
+
+$('audioSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('audioSeg').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.audioMode = btn.dataset.audio;
+  if (state.audioMode === 'custom') $('audioInput').click();
+});
+
+$('audioInput').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  state.customAudioFile = f;
+  const lbl = $('audioFileLabel');
+  lbl.textContent = '✔ ' + f.name;
+  lbl.classList.add('show');
+  toast('🎧 Audio selected');
+
+  try {
+    const url = URL.createObjectURL(f);
+    const a = new Audio();
+    a.preload = 'metadata';
+    a.muted = true;
+    a.src = url;
+    a.onloadedmetadata = () => {
+      if (isFinite(a.duration) && a.duration > 2){
+        state.mediaSeconds = Math.round(a.duration);
+        state.autoSeconds = clamp(Math.round(a.duration), 5, 1500);
+        if (state.timingMode === 'auto') setDurationUI(state.autoSeconds);
+        timingInfo.innerHTML = `◈ <b>Uploaded Audio Duration Synced: ${fmtTime(state.autoSeconds)} (${state.autoSeconds}s)</b>`;
+        toast('⏱ Duration synced: ' + fmtTime(a.duration));
+      }
+      URL.revokeObjectURL(url);
+    };
+  } catch(err){}
+});
+
+/* ------------------------------------------------------------
+   5. SILENT AUDIO BRIDGE & ENGINE
+------------------------------------------------------------ */
 function injectBridge(html){
   const bridge = `
 <script>
 (function(){
   try {
+    window.__yjAudioList = [];
     window.__yjMaxTimer = 0;
+
     const origST = window.setTimeout;
     window.setTimeout = function(fn, ms){
       if (typeof ms === 'number' && ms > window.__yjMaxTimer) window.__yjMaxTimer = ms;
       return origST.apply(this, arguments);
     };
 
-    // Redirect AudioNode.connect(context.destination) -> context.__yjCaptureGain
+    function trackMedia(el){
+      try {
+        if (el && el.__yjTracked) return;
+        el.__yjTracked = true;
+        window.__yjAudioList.push(el);
+        if (el.preload === 'none') el.preload = 'metadata';
+      } catch(e){}
+    }
+
+    // Track existing audio/video tags
+    function scanMedia(){
+      try {
+        document.querySelectorAll('audio, video').forEach(trackMedia);
+      } catch(e){}
+    }
+
+    // Wrap new Audio()
+    const OrigAudio = window.Audio;
+    window.Audio = function(src){
+      const a = new OrigAudio(...arguments);
+      trackMedia(a);
+      return a;
+    };
+    window.Audio.prototype = OrigAudio.prototype;
+
+    // Redirect AudioNode.connect(context.destination) -> captureGain (silent stream capture)
     if (window.AudioNode && AudioNode.prototype && AudioNode.prototype.connect){
       const origConnect = AudioNode.prototype.connect;
       AudioNode.prototype.connect = function(dest){
@@ -616,13 +1003,12 @@ function injectBridge(html){
         const gain = ctx.createGain();
         gain.gain.value = 1.0;
         const dest = ctx.createMediaStreamDestination();
-        gain.connect(dest);
+        gain.connect(dest); // NOT connected to ctx.destination => zero speaker sound
         ctx.__yjCaptureGain = gain;
         ctx.__yjDestStream = dest;
         window.__yjAudioDest = dest;
         window.__yjAudioCtx = ctx;
 
-        // silent keep-alive
         const osc = ctx.createOscillator();
         const ka = ctx.createGain();
         ka.gain.value = 0.000001;
@@ -659,7 +1045,8 @@ function injectBridge(html){
       try {
         const ctx = window.__yjAudioCtx;
         if (!ctx || !ctx.__yjCaptureGain) return;
-        document.querySelectorAll('audio, video').forEach(el => {
+        scanMedia();
+        window.__yjAudioList.forEach(el => {
           if (el.__yjCaptured) return;
           try {
             const src = ctx.createMediaElementSource(el);
@@ -675,17 +1062,27 @@ function injectBridge(html){
     if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play){
       const origPlay = HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play = function(){
+        trackMedia(this);
         captureMedia();
         return origPlay.apply(this, arguments);
       };
     }
 
+    // Observe DOM for dynamically added audio/video
     document.addEventListener('DOMContentLoaded', () => {
+      scanMedia();
       captureMedia();
-      setInterval(captureMedia, 250);
+      try {
+        const mo = new MutationObserver(() => {
+          scanMedia();
+          captureMedia();
+        });
+        mo.observe(document.documentElement, {childList:true, subtree:true});
+      } catch(e){}
+      setInterval(captureMedia, 350);
     });
-    window.addEventListener('load', captureMedia);
-    setTimeout(captureMedia, 40);
+    window.addEventListener('load', () => { scanMedia(); captureMedia(); });
+    setTimeout(() => { scanMedia(); captureMedia(); }, 50);
   } catch(e){}
 })();
 <\/script>`;
@@ -693,225 +1090,17 @@ function injectBridge(html){
   return html + bridge;
 }
 
-function analyzeHTMLRuntime(html){
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-  doc.querySelectorAll('script,style,noscript').forEach(n => n.remove());
-  const text = (doc.body?.textContent || '').replace(/\s+/g, ' ').trim();
-  const words = text ? text.split(/\s+/).length : 0;
-  const readSec = Math.round(words / 2.0);
-
-  const styleText = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).join('\n');
-  let maxCssSec = 0, m;
-  const animRegex = /animation(?:-duration)?\s*:\s*([^;{}]+)/gi;
-  while ((m = animRegex.exec(styleText)) !== null){
-    const dm = m[1].match(/(\d+(?:\.\d+)?)(m?s)/i);
-    if (dm){
-      let v = parseFloat(dm[1]);
-      if (dm[2].toLowerCase() === 'ms') v /= 1000;
-      if (v > maxCssSec && v < 1800) maxCssSec = v;
-    }
-  }
-
-  let maxJsSec = 0;
-  const stRegex = /setTimeout\s*\([^,]+,\s*(\d+)/gi;
-  while ((m = stRegex.exec(html)) !== null){
-    const v = parseInt(m[1], 10) / 1000;
-    if (v > maxJsSec && v <= 1500) maxJsSec = v;
-  }
-  const durVarRegex = /(?:totalDuration|DURATION|totalTime|duration|seconds)\s*[:=]\s*(\d+)/gi;
-  while ((m = durVarRegex.exec(html)) !== null){
-    let v = parseInt(m[1], 10);
-    if (/ms/i.test(m[0]) && v > 100) v /= 1000;
-    if (v > maxJsSec && v <= 1500) maxJsSec = v;
-  }
-
-  let detectedAudioSrc = '';
-  let mediaSec = 0;
-  const audioTag = doc.querySelector('audio, video');
-  if (audioTag){
-    const src = audioTag.getAttribute('src') ||
-                audioTag.querySelector('source')?.getAttribute('src') || '';
-    if (src) detectedAudioSrc = src;
-    const durAttr = parseFloat(audioTag.getAttribute('data-duration') || '0');
-    if (durAttr > 0) mediaSec = durAttr;
-  }
-  if (!detectedAudioSrc){
-    const jsAudioMatch = html.match(/(?:new\s+Audio|audio\.src\s*=|src\s*=)\s*["']([^"']+\.(?:mp3|wav|ogg|m4a|aac)[^"']*)["']/i);
-    if (jsAudioMatch) detectedAudioSrc = jsAudioMatch[1];
-  }
-
-  let detected = 0, source = '';
-  if (maxJsSec >= 10){
-    detected = maxJsSec; source = 'JS Timeline';
-  } else if (mediaSec >= 10){
-    detected = mediaSec; source = 'Media Duration';
-  } else {
-    detected = Math.max(readSec + Math.round(maxCssSec * 0.5), maxCssSec, 12);
-    source = words > 15 ? 'Text + CSS Cycle' : 'CSS Scene Cycle';
-  }
-
-  detected = clamp(Math.round(detected), 5, 1500);
-  return {
-    seconds: detected,
-    readSec: Math.round(readSec),
-    maxCssSec: Math.round(maxCssSec),
-    maxJsSec: Math.round(maxJsSec),
-    mediaSec: Math.round(mediaSec),
-    words,
-    source,
-    detectedAudioSrc
-  };
-}
-
-function loadHTML(html, filename){
-  state.rawHTML = html;
-  state.lastSnap = null;
-  state.snapFailed = false;
-  state.lastSnapTime = -999;
-
-  const parsed = new DOMParser().parseFromString(html, 'text/html');
-  state.title = (parsed.querySelector('title')?.textContent || '').trim();
-
-  if (!$('vName').value){
-    $('vName').value = state.title || filename.replace(/\.html?$/i, '');
-  }
-
-  const info = analyzeHTMLRuntime(html);
-  state.autoSeconds = info.seconds;
-  state.detectedAudioSrc = info.detectedAudioSrc || '';
-
-  timingInfo.innerHTML =
-    `◈ <b>Detected HTML Runtime: ${fmtTime(info.seconds)}</b> (${info.seconds}s)<br>` +
-    `Source: ${info.source} · Words: ${info.words} · CSS: ${info.maxCssSec}s · JS: ${info.maxJsSec}s` +
-    (info.detectedAudioSrc ? '<br>🔊 HTML Audio detected' : '');
-
-  if (state.timingMode === 'auto'){
-    setDurationUI(info.seconds);
-  }
-
-  // Update placeholder text (NO live iframe loading)
-  stageEmpty.innerHTML =
-    `◈ <b>HTML Loaded (Silent Mode)</b><br>` +
-    `File: ${filename} · Runtime: ${fmtTime(info.seconds)}<br>` +
-    `Live playback band hai. <span class="ok">RECORD</span> dabate hi scene record hoga.`;
-
-  $('generateBtn').disabled = false;
-  toast('✅ HTML Loaded — Silent Ready (' + fmtTime(info.seconds) + ')');
-}
-
-/* ------------------------------------------------------------
-   4. UI CONTROLS
------------------------------------------------------------- */
-function setDurationUI(sec){
-  sec = clamp(Math.round(sec), 5, 1500);
-  state.manualSeconds = sec;
-  durRange.value = sec;
-  minInput.value = Math.floor(sec / 60);
-  secInput.value = sec % 60;
-  durVal.textContent = fmtTime(sec);
-}
-
-$('timingSeg').addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  [...$('timingSeg').children].forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.timingMode = btn.dataset.mode;
-  if (state.timingMode === 'auto'){
-    setDurationUI(state.autoSeconds);
-    toast('⚡ Auto Mode: HTML runtime (' + fmtTime(state.autoSeconds) + ') set');
-  } else {
-    toast('✋ Manual Mode active');
-  }
-});
-
-durRange.addEventListener('input', () => {
-  setDurationUI(parseInt(durRange.value, 10));
-  if (state.timingMode === 'auto'){
-    state.timingMode = 'manual';
-    [...$('timingSeg').children].forEach(b => b.classList.toggle('active', b.dataset.mode === 'manual'));
-  }
-});
-
-minInput.addEventListener('change', () => {
-  const m = clamp(parseInt(minInput.value || 0, 10), 0, 25);
-  const s = clamp(parseInt(secInput.value || 0, 10), 0, 59);
-  setDurationUI(Math.max(5, m * 60 + s));
-});
-secInput.addEventListener('change', () => {
-  const m = clamp(parseInt(minInput.value || 0, 10), 0, 25);
-  const s = clamp(parseInt(secInput.value || 0, 10), 0, 59);
-  setDurationUI(Math.max(5, m * 60 + s));
-});
-
-$('ratioSeg').addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  [...$('ratioSeg').children].forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.ratio = btn.dataset.ratio;
-});
-
-$('audioSeg').addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  [...$('audioSeg').children].forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.audioMode = btn.dataset.audio;
-  if (state.audioMode === 'custom') $('audioInput').click();
-});
-
-$('audioInput').addEventListener('change', e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  state.customAudioFile = f;
-  const lbl = $('audioFileLabel');
-  lbl.textContent = '✔ ' + f.name;
-  lbl.classList.add('show');
-  toast('🎧 Audio selected');
-
-  // Auto-sync duration with uploaded audio
-  try {
-    const url = URL.createObjectURL(f);
-    const a = new Audio();
-    a.preload = 'metadata';
-    a.src = url;
-    a.onloadedmetadata = () => {
-      if (isFinite(a.duration) && a.duration > 2){
-        state.autoSeconds = clamp(Math.round(a.duration), 5, 1500);
-        if (state.timingMode === 'auto'){
-          setDurationUI(state.autoSeconds);
-          timingInfo.innerHTML = `◈ <b>Audio Duration Synced: ${fmtTime(state.autoSeconds)}</b> (${state.autoSeconds}s)`;
-        }
-        toast('⏱ Duration synced with audio: ' + fmtTime(a.duration));
-      }
-      URL.revokeObjectURL(url);
-    };
-  } catch(err){}
-});
-
-/* ------------------------------------------------------------
-   5. SILENT AUDIO ENGINE (Parent side for soft pad / custom / mute)
-   NOTE: Connected ONLY to audioDest (MediaStreamDestination), NOT to speakers!
------------------------------------------------------------- */
-let audioCtx = null;
-let masterGain = null;
-let audioDest = null;
-let activeSources = [];
+let audioCtx = null, masterGain = null, audioDest = null, activeSources = [];
 
 function createSilentBuffer(ctx){
   return ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
 }
 
 function createSeamlessAmbientBuffer(ctx){
-  const sr = ctx.sampleRate;
-  const dur = 8.0;
-  const len = Math.floor(sr * dur);
+  const sr = ctx.sampleRate, dur = 8.0, len = Math.floor(sr * dur);
   const buf = ctx.createBuffer(2, len, sr);
   const freqs = [65.5, 131.0, 196.0, 262.0, 392.0];
   const gains = [0.032, 0.028, 0.022, 0.016, 0.009];
-
   for (let ch = 0; ch < 2; ch++){
     const data = buf.getChannelData(ch);
     const phaseShift = ch === 0 ? 0 : 0.18;
@@ -937,9 +1126,8 @@ async function setupParentAudio(){
   audioDest = audioCtx.createMediaStreamDestination();
   masterGain = audioCtx.createGain();
   masterGain.gain.value = 0.9;
-  masterGain.connect(audioDest); // NOT connected to audioCtx.destination => ZERO speaker sound
+  masterGain.connect(audioDest); // silent from speaker
 
-  // Keep-alive silent buffer
   const sil = audioCtx.createBufferSource();
   sil.buffer = createSilentBuffer(audioCtx);
   sil.loop = true;
@@ -968,25 +1156,19 @@ async function setupParentAudio(){
       src.connect(masterGain);
       src.start();
       activeSources.push(src);
-    } catch(err){
-      console.warn('Custom audio decode error:', err);
-    }
+    } catch(err){ console.warn(err); }
   }
 }
 
 function teardownParentAudio(){
   activeSources.forEach(s => { try { s.stop(); } catch(e){} });
   activeSources = [];
-  if (audioCtx){
-    try { audioCtx.close(); } catch(e){}
-    audioCtx = null;
-  }
-  masterGain = null;
-  audioDest = null;
+  if (audioCtx){ try { audioCtx.close(); } catch(e){} audioCtx = null; }
+  masterGain = null; audioDest = null;
 }
 
 /* ------------------------------------------------------------
-   6. REAL HTML COMPOSITOR (No black bars, no fake slides)
+   6. REAL HTML COMPOSITOR
 ------------------------------------------------------------ */
 function roundRect(ctx, x, y, w, h, r){
   r = Math.min(r, w/2, h/2);
@@ -1007,13 +1189,11 @@ function drawDOMDirect(doc, ctx, W, H){
   const bodyStyle = win.getComputedStyle(body);
 
   ctx.save();
-
-  // 1. Base background
   const bgImg = bodyStyle.backgroundImage && bodyStyle.backgroundImage !== 'none'
     ? bodyStyle.backgroundImage
     : (htmlStyle.backgroundImage && htmlStyle.backgroundImage !== 'none' ? htmlStyle.backgroundImage : '');
 
-  if (bgImg && (bgImg.includes('gradient'))){
+  if (bgImg && bgImg.includes('gradient')){
     const colors = bgImg.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi);
     if (colors && colors.length >= 2){
       if (/radial-gradient/i.test(bgImg)){
@@ -1025,46 +1205,32 @@ function drawDOMDirect(doc, ctx, W, H){
         colors.forEach((c,i) => lg.addColorStop(i/(colors.length-1), c));
         ctx.fillStyle = lg;
       }
-    } else {
-      ctx.fillStyle = '#07080d';
-    }
+    } else ctx.fillStyle = '#07080d';
   } else {
-    const bCol = bodyStyle.backgroundColor;
-    const hCol = htmlStyle.backgroundColor;
-    ctx.fillStyle = (bCol && bCol !== 'rgba(0, 0, 0, 0)' && bCol !== 'transparent')
-      ? bCol
+    const bCol = bodyStyle.backgroundColor, hCol = htmlStyle.backgroundColor;
+    ctx.fillStyle = (bCol && bCol !== 'rgba(0, 0, 0, 0)' && bCol !== 'transparent') ? bCol
       : ((hCol && hCol !== 'rgba(0, 0, 0, 0)' && hCol !== 'transparent') ? hCol : '#07080d');
   }
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Paint DOM elements
   const els = body.querySelectorAll('h1,h2,h3,h4,p,span,div,section,header,footer,blockquote,li');
   els.forEach(el => {
     const st = win.getComputedStyle(el);
     if (st.display === 'none' || st.visibility === 'hidden') return;
     const op = parseFloat(st.opacity);
     if (!isNaN(op) && op < 0.02) return;
-
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return;
 
-    // Box bg
     if (st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)' && st.backgroundColor !== 'transparent'){
       ctx.save();
       ctx.globalAlpha = (isNaN(op) ? 1 : op);
       ctx.fillStyle = st.backgroundColor;
-      const rad = parseFloat(st.borderRadius) || 0;
-      roundRect(ctx, r.left, r.top, r.width, r.height, rad);
+      roundRect(ctx, r.left, r.top, r.width, r.height, parseFloat(st.borderRadius) || 0);
       ctx.fill();
-      if (st.border && !st.border.includes('0px') && st.borderColor !== 'rgba(0, 0, 0, 0)'){
-        ctx.strokeStyle = st.borderColor;
-        ctx.lineWidth = Math.min(4, parseFloat(st.borderWidth) || 1);
-        ctx.stroke();
-      }
       ctx.restore();
     }
 
-    // Direct text nodes
     let directText = '';
     for (const n of el.childNodes){
       if (n.nodeType === 3 && n.textContent.trim()) directText += ' ' + n.textContent.trim();
@@ -1076,68 +1242,48 @@ function drawDOMDirect(doc, ctx, W, H){
       ctx.globalAlpha = isNaN(op) ? 1 : op;
       ctx.fillStyle = st.color || '#ffffff';
       const fontSize = parseFloat(st.fontSize) || 18;
-      const fontFamily = st.fontFamily || 'Rajdhani, sans-serif';
-      ctx.font = `${st.fontWeight || 600} ${fontSize}px ${fontFamily}`;
-
+      ctx.font = `${st.fontWeight || 600} ${fontSize}px ${st.fontFamily || 'Rajdhani, sans-serif'}`;
       const align = st.textAlign;
       ctx.textAlign = (align === 'center') ? 'center' : (align === 'right' ? 'right' : 'left');
       ctx.textBaseline = 'top';
-
       if (st.textShadow && st.textShadow !== 'none'){
         ctx.shadowColor = 'rgba(255,215,120,0.65)';
         ctx.shadowBlur = Math.min(24, fontSize * 0.45);
       }
-
       const words = directText.split(' ');
       const lines = [];
       let line = '';
       for (const w of words){
         const test = line ? line + ' ' + w : w;
-        if (ctx.measureText(test).width > r.width && line){
-          lines.push(line); line = w;
-        } else line = test;
+        if (ctx.measureText(test).width > r.width && line){ lines.push(line); line = w; }
+        else line = test;
       }
       if (line) lines.push(line);
-
       const lh = fontSize * 1.25;
       const tx = ctx.textAlign === 'center' ? r.left + r.width/2
                : (ctx.textAlign === 'right' ? r.right : r.left);
-
-      lines.slice(0, 10).forEach((l, i) => {
-        ctx.fillText(l, tx, r.top + i * lh);
-      });
+      lines.slice(0, 10).forEach((l, i) => ctx.fillText(l, tx, r.top + i * lh));
       ctx.restore();
     }
   });
-
   ctx.restore();
 }
 
 async function captureSceneFrame(elapsed, ctx, W, H){
   const idoc = recordIframe.contentDocument;
 
-  // 1. Trigger html2canvas snapshot periodically (non-blocking)
   if (!state.snapFailed && typeof html2canvas === 'function' && idoc && idoc.documentElement){
     if (!state.snapBusy && (elapsed - state.lastSnapTime >= 0.11)){
       state.snapBusy = true;
       state.lastSnapTime = elapsed;
-
       if (offscreenSnap.width !== W) offscreenSnap.width = W;
       if (offscreenSnap.height !== H) offscreenSnap.height = H;
 
       html2canvas(idoc.documentElement, {
         canvas: offscreenSnap,
-        width: W,
-        height: H,
-        windowWidth: W,
-        windowHeight: H,
-        scrollX: 0,
-        scrollY: 0,
-        scale: 1,
-        backgroundColor: null,
-        useCORS: true,
-        allowTaint: true,
-        logging: false
+        width: W, height: H, windowWidth: W, windowHeight: H,
+        scrollX: 0, scrollY: 0, scale: 1,
+        backgroundColor: null, useCORS: true, allowTaint: true, logging: false
       }).then(() => {
         state.lastSnap = offscreenSnap;
         state.snapBusy = false;
@@ -1149,20 +1295,14 @@ async function captureSceneFrame(elapsed, ctx, W, H){
     }
   }
 
-  // 2. Base background fill to prevent flicker
   ctx.fillStyle = '#05060b';
   ctx.fillRect(0, 0, W, H);
 
-  if (state.lastSnap){
-    ctx.drawImage(state.lastSnap, 0, 0, W, H);
-  } else if (idoc){
-    drawDOMDirect(idoc, ctx, W, H);
-  }
+  if (state.lastSnap) ctx.drawImage(state.lastSnap, 0, 0, W, H);
+  else if (idoc) drawDOMDirect(idoc, ctx, W, H);
 
-  // 3. Overlay live <canvas> elements at full 30fps (particles / 3D animations stay smooth)
   if (idoc){
-    const canvases = idoc.querySelectorAll('canvas');
-    canvases.forEach(c => {
+    idoc.querySelectorAll('canvas').forEach(c => {
       try {
         const rect = c.getBoundingClientRect();
         if (rect.width > 1 && rect.height > 1 && c.width > 0 && c.height > 0){
@@ -1171,8 +1311,6 @@ async function captureSceneFrame(elapsed, ctx, W, H){
       } catch(e){}
     });
   }
-
-  // NOTE: No extra fake progress bar / watermark drawn over scene — 100% pure HTML scene
 }
 
 function getFinalDuration(){
@@ -1180,7 +1318,7 @@ function getFinalDuration(){
 }
 
 /* ------------------------------------------------------------
-   7. RECORDING ENGINE
+   7. RECORDING ENGINE (auto-syncs with live iframe media duration)
 ------------------------------------------------------------ */
 const generateBtn = $('generateBtn'), cancelBtn = $('cancelBtn');
 const progressBox = $('progressBox'), pbarFill = $('pbarFill');
@@ -1193,11 +1331,7 @@ let rafId = null;
 let renderStartPerf = 0;
 
 function pickStableMime(){
-  const list = [
-    'video/webm;codecs=vp8,opus',
-    'video/webm;codecs=vp8',
-    'video/webm'
-  ];
+  const list = ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp8', 'video/webm'];
   for (const m of list){
     if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
   }
@@ -1205,67 +1339,48 @@ function pickStableMime(){
 }
 
 generateBtn.addEventListener('click', startRender);
-cancelBtn.addEventListener('click', () => {
-  state.cancel = true;
-  statusText.textContent = 'Cancelling…';
-});
+cancelBtn.addEventListener('click', () => { state.cancel = true; statusText.textContent = 'Cancelling…'; });
 
 async function acquireWakeLock(){
-  try {
-    if ('wakeLock' in navigator) state.wakeLock = await navigator.wakeLock.request('screen');
-  } catch(e){}
+  try { if ('wakeLock' in navigator) state.wakeLock = await navigator.wakeLock.request('screen'); } catch(e){}
 }
 function releaseWakeLock(){
-  if (state.wakeLock){
-    try { state.wakeLock.release(); } catch(e){}
-    state.wakeLock = null;
-  }
+  if (state.wakeLock){ try { state.wakeLock.release(); } catch(e){} state.wakeLock = null; }
 }
 
 async function startRender(){
   if (state.rendering) return;
-  if (!state.rawHTML){
-    toast('⚠ Pehle HTML file upload karein ya code paste karein');
-    return;
-  }
+  if (!state.rawHTML){ toast('⚠ Pehle HTML load karein'); return; }
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
-    toast('❌ Is browser me recording support nahi hai. Chrome use karein.');
+    toast('❌ Browser me recording support nahi hai');
     return;
   }
-
   const mimeType = pickStableMime();
-  if (!mimeType){
-    toast('❌ Video codec support nahi mila');
-    return;
-  }
+  if (!mimeType){ toast('❌ Video codec nahi mila'); return; }
 
-  const totalDuration = getFinalDuration();
   state.rendering = true;
   state.cancel = false;
   recordedChunks = [];
   state.lastSnap = null;
   state.snapFailed = false;
   state.lastSnapTime = -999;
-
   bgPaused = true;
 
   generateBtn.disabled = true;
-  generateBtn.textContent = '⏳ RECORDING SILENTLY…';
+  generateBtn.textContent = '⏳ PROBING & RECORDING…';
   cancelBtn.style.display = 'block';
   progressBox.classList.add('show');
   resultBox.classList.remove('show');
   pbarFill.style.width = '0%';
-  statusText.textContent = 'Preparing offscreen HTML scene…';
+  statusText.textContent = 'Loading offscreen HTML & checking audio duration…';
   statusPct.textContent = '0%';
 
   await acquireWakeLock();
 
   const [w, h] = RATIOS[state.ratio];
   VW = w; VH = h;
-  stage.width = VW;
-  stage.height = VH;
+  stage.width = VW; stage.height = VH;
 
-  // Exact-size offscreen iframe (1:1 pixel mapping, no CSS scale mismatch!)
   recordIframe.style.width = VW + 'px';
   recordIframe.style.height = VH + 'px';
 
@@ -1274,7 +1389,6 @@ async function startRender(){
   const blobUrl = URL.createObjectURL(blob);
   recordIframe.src = blobUrl;
 
-  // Wait for iframe load + initial render
   await new Promise(resolve => {
     let done = false;
     const finish = () => { if (!done){ done = true; setTimeout(resolve, 500); } };
@@ -1282,7 +1396,22 @@ async function startRender(){
     setTimeout(finish, 1500);
   });
 
-  // Try resume iframe audio context if suspended (silent capture)
+  // Probe live iframe media duration (e.g. 450s = 07:30)
+  const liveMediaSec = await probeLiveIframeDuration(2200);
+  if (liveMediaSec > 2){
+    const rounded = clamp(Math.round(liveMediaSec), 5, 1500);
+    state.mediaSeconds = rounded;
+    if (state.timingMode === 'auto'){
+      state.autoSeconds = rounded;
+      setDurationUI(rounded);
+      timingInfo.innerHTML = `◈ <b>Live Audio/Video Synced: ${fmtTime(rounded)} (${rounded}s)</b>`;
+      toast('⏱ Live audio detected: ' + fmtTime(rounded));
+    }
+  }
+
+  let totalDuration = getFinalDuration();
+  state.runtimeTotal = totalDuration;
+
   try {
     const iwin = recordIframe.contentWindow;
     if (iwin && iwin.__yjAudioCtx && iwin.__yjAudioCtx.state === 'suspended'){
@@ -1290,38 +1419,26 @@ async function startRender(){
     }
   } catch(e){}
 
-  // Show canvas stage during recording (hides placeholder, hides old result)
   stageEmpty.style.display = 'none';
   stage.style.display = 'block';
 
-  // Pre-render first actual scene frame BEFORE starting recorder
   await captureSceneFrame(0.05, vctx, VW, VH);
 
-  // Setup parent audio ONLY if not using HTML audio
   if (state.audioMode !== 'html'){
-    try {
-      await setupParentAudio();
-    } catch(err){
-      console.warn('Parent audio setup error:', err);
-    }
+    try { await setupParentAudio(); } catch(err){ console.warn(err); }
   }
 
-  // Build output stream
   const stream = stage.captureStream(30);
 
   if (state.audioMode === 'html'){
-    // Pull captured audio tracks from offscreen iframe (routed silently via bridge)
     try {
       const iwin = recordIframe.contentWindow;
       if (iwin && iwin.__yjAudioDest && iwin.__yjAudioDest.stream){
-        const tracks = iwin.__yjAudioDest.stream.getAudioTracks();
-        tracks.forEach(t => {
+        iwin.__yjAudioDest.stream.getAudioTracks().forEach(t => {
           if (t.readyState === 'live') stream.addTrack(t);
         });
       }
-    } catch(e){
-      console.warn('HTML audio track capture note:', e);
-    }
+    } catch(e){}
   } else if (audioDest && audioDest.stream){
     audioDest.stream.getAudioTracks().forEach(t => {
       if (t.readyState === 'live') stream.addTrack(t);
@@ -1331,7 +1448,7 @@ async function startRender(){
   try {
     mediaRecorder = new MediaRecorder(stream, {
       mimeType: mimeType,
-      videoBitsPerSecond: totalDuration > 300 ? 1300000 : 2000000
+      videoBitsPerSecond: totalDuration > 300 ? 1200000 : 2000000
     });
   } catch(err){
     mediaRecorder = new MediaRecorder(stream);
@@ -1340,29 +1457,42 @@ async function startRender(){
   mediaRecorder.ondataavailable = e => {
     if (e.data && e.data.size > 0) recordedChunks.push(e.data);
   };
-
   mediaRecorder.onerror = e => {
-    console.error('MediaRecorder error:', e);
-    toast('❌ Recording error — dobara try karein');
+    console.error(e);
+    toast('❌ Recording error');
     stopRenderEngine(true);
   };
-
-  mediaRecorder.onstop = () => {
-    finishRender(mimeType);
-  };
+  mediaRecorder.onstop = () => finishRender(mimeType);
 
   mediaRecorder.start(1000);
 
   renderStartPerf = performance.now();
-  statusText.textContent = 'Recording silently (speaker muted)…';
+  statusText.textContent = 'Recording silently…';
 
   async function loop(){
-    if (state.cancel){
-      stopRenderEngine(true);
-      return;
-    }
+    if (state.cancel){ stopRenderEngine(true); return; }
 
     const elapsed = (performance.now() - renderStartPerf) / 1000;
+
+    // Periodic check: if iframe media duration appears later & larger than totalDuration in Auto mode, extend
+    if (state.timingMode === 'auto' && Math.floor(elapsed) % 2 === 0 && elapsed > 0){
+      try {
+        const iwin = recordIframe.contentWindow;
+        const idoc = recordIframe.contentDocument;
+        if (iwin && idoc){
+          let liveD = 0;
+          idoc.querySelectorAll('audio, video').forEach(el => {
+            if (isFinite(el.duration) && el.duration > liveD) liveD = el.duration;
+          });
+          if (liveD > totalDuration + 2 && liveD <= 1500){
+            totalDuration = Math.ceil(liveD);
+            state.runtimeTotal = totalDuration;
+            state.autoSeconds = totalDuration;
+            setDurationUI(totalDuration);
+          }
+        }
+      } catch(e){}
+    }
 
     if (elapsed >= totalDuration){
       await captureSceneFrame(totalDuration - 0.02, vctx, VW, VH);
@@ -1394,9 +1524,7 @@ function stopRenderEngine(wasCancelled){
 
   if (mediaRecorder && mediaRecorder.state !== 'inactive'){
     try { mediaRecorder.stop(); } catch(e){ finishRender('video/webm'); }
-  } else {
-    finishRender('video/webm');
-  }
+  } else finishRender('video/webm');
 
   if (wasCancelled){
     toast('■ Recording cancelled');
@@ -1406,16 +1534,15 @@ function stopRenderEngine(wasCancelled){
 
 function finishRender(mimeType){
   const elapsed = (performance.now() - renderStartPerf) / 1000;
-  const total = getFinalDuration();
+  const total = state.runtimeTotal || getFinalDuration();
 
-  // Cleanup iframe so no background audio/animation keeps running
   try {
     recordIframe.onload = null;
     recordIframe.src = 'about:blank';
   } catch(e){}
 
   if (!state.cancel && elapsed < Math.min(2, total * 0.4) && recordedChunks.length === 0){
-    toast('❌ Recording early stop ho gayi — dobara try karein');
+    toast('❌ Recording early stop — dobara try karein');
     endRenderUI();
     return;
   }
@@ -1424,7 +1551,7 @@ function finishRender(mimeType){
   recordedChunks = [];
 
   if (blob.size < 2500){
-    toast('❌ Video empty hai — Chrome me dobara try karein');
+    toast('❌ Video empty hai');
     endRenderUI();
     return;
   }
@@ -1438,34 +1565,29 @@ function finishRender(mimeType){
     .slice(0, 50)) || 'YJ_Scene';
 
   downloadBtn.href = url;
-  downloadBtn.download = safeName + '_' + Math.round(total) + 's_' + state.ratio.replace(':','x') + '.webm';
+  downloadBtn.download = safeName + '_' + fmtTime(total).replace(':','m') + 's_' + state.ratio.replace(':','x') + '.webm';
 
   resultBox.classList.add('show');
-  statusText.textContent = '✔ Real HTML Video Ready';
+  statusText.textContent = '✔ Real HTML Video Ready (' + fmtTime(total) + ')';
   statusPct.textContent = '100%';
   pbarFill.style.width = '100%';
   endRenderUI();
-  toast('🎉 Real Video Ready! Neeche download karein');
+  toast('🎉 Full ' + fmtTime(total) + ' Video Ready! Download karein');
 }
 
 function endRenderUI(){
   state.rendering = false;
   state.cancel = false;
   bgPaused = false;
-
   generateBtn.disabled = false;
   generateBtn.textContent = '⚡ RECORD REAL VIDEO (SILENT)';
   cancelBtn.style.display = 'none';
-
   stage.style.display = 'none';
   stageEmpty.style.display = 'block';
 }
 
-/* Init */
 setDurationUI(15);
-console.log('%c YJ VIDEOFORGE v4 — Silent Real HTML Recorder ', 'background:#00e5ff;color:#02121a;font-weight:900;padding:5px 10px;border-radius:5px;');
-console.log('Developed by Yusuf Jamshed | https://www.youtube.com/@yusufjamshed | yusufjamshed4@gmail.com');
-
+console.log('%c YJ VIDEOFORGE v5 — Exact Media Duration Sync ', 'background:#00e5ff;color:#02121a;font-weight:900;padding:5px 10px;border-radius:5px;');
 })();
 </script>
 </body>
