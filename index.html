@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>YJ VideoForge v3 — True Live HTML Video Recorder | Yusuf Jamshed</title>
+<title>YJ VideoForge v4 — Silent Real HTML Video Recorder | Yusuf Jamshed</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,21 +70,21 @@ body::after{
 
 .wrap{max-width:1260px;margin:0 auto;padding:0 16px}
 
-.hero{padding:34px 0 24px;text-align:center}
+.hero{padding:32px 0 22px;text-align:center}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;
   font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--green);
   border:1px solid rgba(0,255,163,.32);background:rgba(0,255,163,.07);
 }
 .hero h1{
-  margin:14px 0 10px;font-family:'Orbitron',sans-serif;
-  font-size:clamp(24px,5.2vw,44px);font-weight:900;line-height:1.08;
+  margin:12px 0 10px;font-family:'Orbitron',sans-serif;
+  font-size:clamp(23px,5vw,42px);font-weight:900;line-height:1.08;
 }
 .hero h1 span{
   background:linear-gradient(90deg,var(--cyan),var(--green));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(14px,2vw,16px)}
+.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(13.5px,2vw,16px)}
 
 .studio{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;padding-bottom:50px}
 @media(max-width:960px){.studio{grid-template-columns:1fr}}
@@ -103,7 +103,7 @@ body::after{
 .num{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted)}
 
 .dropzone{
-  border:2px dashed rgba(0,229,255,.3);border-radius:14px;padding:26px 16px;text-align:center;
+  border:2px dashed rgba(0,229,255,.3);border-radius:14px;padding:24px 16px;text-align:center;
   cursor:pointer;background:rgba(0,229,255,.03);transition:.3s;
 }
 .dropzone:hover,.dropzone.drag{border-color:var(--cyan);background:rgba(0,229,255,.09)}
@@ -118,7 +118,7 @@ body::after{
 .dz-file.show{display:inline-block}
 
 textarea{
-  width:100%;min-height:74px;margin-top:10px;padding:10px 12px;border-radius:10px;
+  width:100%;min-height:70px;margin-top:10px;padding:10px 12px;border-radius:10px;
   border:1px solid var(--border);background:rgba(4,9,18,.85);color:var(--text);
   font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;resize:vertical;
 }
@@ -139,7 +139,7 @@ textarea{
 
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{
-  flex:1;min-width:76px;padding:10px 6px;border-radius:11px;border:1px solid var(--border);
+  flex:1;min-width:72px;padding:10px 6px;border-radius:11px;border:1px solid var(--border);
   background:rgba(0,229,255,.04);color:var(--muted);font-family:'Orbitron',sans-serif;
   font-weight:700;font-size:11px;cursor:pointer;transition:.3s;
 }
@@ -184,30 +184,21 @@ input[type=range]::-moz-range-thumb{
 .btn.mini{padding:10px;font-size:12px;margin-top:9px;border-radius:10px}
 
 .stage-wrap{
-  border-radius:14px;overflow:hidden;border:1px solid var(--border);
-  background:#02060d;position:relative;min-height:240px;display:flex;align-items:center;justify-content:center;
+  border-radius:16px;overflow:hidden;border:1px solid var(--border);
+  background:#02060d;position:relative;min-height:240px;
+  display:flex;align-items:center;justify-content:center;padding:10px;
 }
-#stage{display:none;width:100%;height:auto;background:#02060d}
-
-.monitor{
-  position:relative;width:100%;background:#000;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-}
-#liveIframe{
-  border:none;background:#000;display:block;
-  width:100%;height:100%;
-  transform-origin:top left;
-}
-
-/* offscreen iframe used while recording so DOM stays at exact VW x VH */
-#recordIframe{
-  position:fixed;left:-9999px;top:-9999px;border:none;pointer-events:none;
+#stage{
+  display:none;max-width:100%;max-height:460px;width:auto;height:auto;
+  border-radius:10px;background:#02060d;
 }
 
 .stage-empty{
-  padding:42px 16px;text-align:center;color:var(--muted);
-  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;
+  padding:34px 16px;text-align:center;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.75;
 }
+.stage-empty b{color:var(--cyan)}
+.stage-empty .ok{color:var(--green)}
 
 .progress-box{margin-top:14px;display:none}
 .progress-box.show{display:block}
@@ -225,7 +216,7 @@ input[type=range]::-moz-range-thumb{
 
 .result{margin-top:14px;display:none}
 .result.show{display:block}
-#videoOut{width:100%;border-radius:12px;display:block;background:#000;border:1px solid var(--border);max-height:420px}
+#videoOut{width:100%;border-radius:12px;display:block;background:#000;border:1px solid var(--border);max-height:440px}
 .dl-btn{
   display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;
   border-radius:12px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:13px;letter-spacing:1.3px;
@@ -264,6 +255,12 @@ footer{
   font-family:'JetBrains Mono',monospace;max-width:90vw;text-align:center;
 }
 #toast.show{transform:translate(-50%,0)}
+
+/* Offscreen exact-size recording iframe — invisible, no live preview */
+#recordIframe{
+  position:fixed;left:-99999px;top:0;border:none;pointer-events:none;
+  opacity:0;background:#000;
+}
 </style>
 </head>
 <body>
@@ -274,8 +271,8 @@ footer{
   <div class="brand">
     <div class="logo">YJ</div>
     <div>
-      <div class="brand-name">VIDEOFORGE v3</div>
-      <div class="brand-sub">TRUE LIVE HTML RECORDER</div>
+      <div class="brand-name">VIDEOFORGE v4</div>
+      <div class="brand-sub">SILENT REAL HTML RECORDER</div>
     </div>
   </div>
   <nav class="links">
@@ -287,9 +284,9 @@ footer{
 <main class="wrap">
 
   <section class="hero">
-    <div class="hero-badge">◈ DEVELOPED BY YUSUF JAMSHED · NO FAKE SLIDES</div>
-    <h1>Record Your Exact <span>Live HTML Scene</span></h1>
-    <p>Jo HTML aap upload karenge, wahi exact scene (Arabic calligraphy, particles, animations) real-time video me record hoga. Zero machine noise, crystal-clear audio, aur timing exactly HTML code ke runtime ke barabar.</p>
+    <div class="hero-badge">◈ DEVELOPED BY YUSUF JAMSHED · NO LIVE PREVIEW · SILENT RECORD</div>
+    <h1>Direct <span>Real HTML</span> → Clean Video File</h1>
+    <p>Koi live preview nahi, koi live aawaz nahi. Jo HTML upload karenge wahi scene parde ke peeche silently record hoga aur aapko download ke liye crystal-clear video milegi.</p>
   </section>
 
   <section class="studio">
@@ -303,7 +300,7 @@ footer{
         <div class="dropzone" id="dropzone">
           <div class="dz-icon">⬆</div>
           <div class="dz-title">Drop HTML file or tap to browse</div>
-          <div class="dz-sub">.html / .htm — records actual scene</div>
+          <div class="dz-sub">.html / .htm — no live playback on upload</div>
           <div class="dz-file" id="dzFile"></div>
           <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
         </div>
@@ -367,7 +364,7 @@ footer{
         </div>
 
         <div class="field">
-          <label>Audio — Crystal Clear (No gun-gun noise)</label>
+          <label>Audio — Silent Recording (Speaker par nahi bajega)</label>
           <div class="seg" id="audioSeg">
             <button data-audio="html" class="active">🔊 HTML Audio</button>
             <button data-audio="soft">🎵 Soft Studio Pad</button>
@@ -378,25 +375,28 @@ footer{
           <div class="dz-file" id="audioFileLabel"></div>
         </div>
 
-        <button class="btn" id="generateBtn" disabled>⚡ RECORD LIVE HTML SCENE</button>
+        <button class="btn" id="generateBtn" disabled>⚡ RECORD REAL VIDEO (SILENT)</button>
         <button class="btn danger" id="cancelBtn" style="display:none">■ CANCEL RECORDING</button>
+
+        <div class="note">
+          🔇 Recording ke dauran phone speaker se koi aawaz nahi aayegi. Audio seedha video file ke andar save hoga.
+        </div>
       </div>
 
     </div>
 
-    <!-- RIGHT COLUMN -->
+    <!-- RIGHT COLUMN: NO LIVE IFRAME MONITOR -->
     <div style="display:flex;flex-direction:column;gap:16px">
 
       <div class="card">
-        <div class="card-title"><span class="dot"></span> Live Scene Monitor <span class="num">// ACTUAL HTML</span></div>
+        <div class="card-title"><span class="dot"></span> Recording Stage <span class="num">// OUTPUT</span></div>
 
         <div class="stage-wrap" id="stageWrap">
           <div class="stage-empty" id="stageEmpty">
-            ◈ Live HTML Scene<br>
-            Upload karein — yahan aapka asli HTML scene chalega
-          </div>
-          <div class="monitor" id="monitorBox" style="display:none">
-            <iframe id="liveIframe" sandbox="allow-scripts allow-same-origin allow-modals allow-forms"></iframe>
+            ◈ <b>Silent Mode Ready</b><br>
+            Live preview system hata diya gaya hai.<br>
+            HTML upload karein aur <span class="ok">RECORD</span> dabayein —<br>
+            asli scene yahan record hote hue dikhega.
           </div>
           <canvas id="stage"></canvas>
         </div>
@@ -418,9 +418,9 @@ footer{
       <div class="card">
         <div class="card-title"><span class="dot"></span> Engine Status <span class="num">// SYSTEM</span></div>
         <div class="timing-box" style="color:var(--cyan);background:rgba(0,229,255,.05);border-color:rgba(0,229,255,.22)">
-          ◈ <b>Direct Scene Capture</b> · Zero Fake Intro<br>
-          ◈ Audio: <b>Seamless AudioBuffer</b> (Zero Buzz)<br>
-          ◈ Codec: <b>VP8 + Opus</b> (Mobile Stable)
+          ◈ <b>Silent Offscreen Capture</b> · Zero Speaker Output<br>
+          ◈ Exact 1:1 Resolution (No Black Bars)<br>
+          ◈ Codec: <b>VP8 + Opus</b> · 30fps Canvas + Live Canvas Overlay
         </div>
       </div>
 
@@ -429,7 +429,7 @@ footer{
 </main>
 
 <footer>
-  <div class="foot-brand">YJ VIDEOFORGE v3</div>
+  <div class="foot-brand">YJ VIDEOFORGE v4</div>
   <div class="foot-links">
     <a href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">▶ youtube.com/@yusufjamshed</a>
     <a href="mailto:yusufjamshed4@gmail.com">✉ yusufjamshed4@gmail.com</a>
@@ -463,7 +463,7 @@ function fmtTime(sec){
 }
 
 /* ------------------------------------------------------------
-   1. 3D PARTICLE BACKGROUND (pauses during recording to save CPU)
+   1. PAGE 3D BACKGROUND (pauses during recording)
 ------------------------------------------------------------ */
 let bgPaused = false;
 (function bg3D(){
@@ -478,7 +478,7 @@ let bgPaused = false;
   }
   addEventListener('resize', resize);
   resize();
-  const pts = Array.from({length: 70}, () => ({
+  const pts = Array.from({length: 65}, () => ({
     x: (Math.random()-.5)*2200,
     y: (Math.random()-.5)*2200,
     z: Math.random()*1500,
@@ -509,7 +509,7 @@ let bgPaused = false;
 })();
 
 /* ------------------------------------------------------------
-   2. STATE & ELEMENTS
+   2. STATE & DOM
 ------------------------------------------------------------ */
 const state = {
   rawHTML: '',
@@ -538,15 +538,15 @@ const RATIOS = {
 let VW = 1280, VH = 720;
 
 const dropzone = $('dropzone'), fileInput = $('fileInput'), dzFile = $('dzFile'), codeInput = $('codeInput');
-const liveIframe = $('liveIframe'), recordIframe = $('recordIframe');
-const monitorBox = $('monitorBox'), stageEmpty = $('stageEmpty');
+const recordIframe = $('recordIframe');
+const stageEmpty = $('stageEmpty');
 const stage = $('stage'), vctx = stage.getContext('2d', {alpha:false});
 const durRange = $('durRange'), durVal = $('durVal'), minInput = $('minInput'), secInput = $('secInput');
 const timingInfo = $('timingInfo');
 const offscreenSnap = document.createElement('canvas');
 
 /* ------------------------------------------------------------
-   3. FILE LOAD & RUNTIME ANALYZER
+   3. FILE LOAD & RUNTIME ANALYZER (No live iframe loading!)
 ------------------------------------------------------------ */
 dropzone.addEventListener('click', () => fileInput.click());
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
@@ -579,28 +579,113 @@ $('loadCodeBtn').addEventListener('click', () => {
   loadHTML(code, 'pasted.html');
 });
 
-/* Bridge script for blob URL iframe */
+/* Bridge injected into HTML:
+   - Redirects all WebAudio / <audio> / <video> output into MediaStreamDestination ONLY (never to speakers!)
+   - Captures runtime max timer
+*/
 function injectBridge(html){
   const bridge = `
 <script>
 (function(){
   try {
-    window.__yjStart = Date.now();
+    window.__yjMaxTimer = 0;
+    const origST = window.setTimeout;
+    window.setTimeout = function(fn, ms){
+      if (typeof ms === 'number' && ms > window.__yjMaxTimer) window.__yjMaxTimer = ms;
+      return origST.apply(this, arguments);
+    };
+
+    // Redirect AudioNode.connect(context.destination) -> context.__yjCaptureGain
+    if (window.AudioNode && AudioNode.prototype && AudioNode.prototype.connect){
+      const origConnect = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = function(dest){
+        try {
+          if (dest && this.context && dest === this.context.destination && this.context.__yjCaptureGain){
+            return origConnect.apply(this, [this.context.__yjCaptureGain].concat(Array.prototype.slice.call(arguments, 1)));
+          }
+        } catch(e){}
+        return origConnect.apply(this, arguments);
+      };
+    }
+
     const OrigAC = window.AudioContext || window.webkitAudioContext;
+    function setupCapture(ctx){
+      try {
+        if (ctx.__yjSetup) return;
+        ctx.__yjSetup = true;
+        const gain = ctx.createGain();
+        gain.gain.value = 1.0;
+        const dest = ctx.createMediaStreamDestination();
+        gain.connect(dest);
+        ctx.__yjCaptureGain = gain;
+        ctx.__yjDestStream = dest;
+        window.__yjAudioDest = dest;
+        window.__yjAudioCtx = ctx;
+
+        // silent keep-alive
+        const osc = ctx.createOscillator();
+        const ka = ctx.createGain();
+        ka.gain.value = 0.000001;
+        osc.frequency.value = 440;
+        osc.connect(ka);
+        ka.connect(gain);
+        osc.start();
+      } catch(e){}
+    }
+
     if (OrigAC){
       const Patched = function(){
         const ctx = new OrigAC(...arguments);
-        try {
-          const dest = ctx.createMediaStreamDestination();
-          window.__yjAudioDest = dest;
-        } catch(e){}
-        window.__yjAudioCtx = ctx;
+        setupCapture(ctx);
         return ctx;
       };
       Patched.prototype = OrigAC.prototype;
       window.AudioContext = Patched;
       window.webkitAudioContext = Patched;
     }
+
+    function ensureFallbackCtx(){
+      if (!window.__yjAudioDest && OrigAC){
+        try {
+          const ctx = new OrigAC();
+          setupCapture(ctx);
+          if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
+        } catch(e){}
+      }
+    }
+
+    function captureMedia(){
+      ensureFallbackCtx();
+      try {
+        const ctx = window.__yjAudioCtx;
+        if (!ctx || !ctx.__yjCaptureGain) return;
+        document.querySelectorAll('audio, video').forEach(el => {
+          if (el.__yjCaptured) return;
+          try {
+            const src = ctx.createMediaElementSource(el);
+            src.connect(ctx.__yjCaptureGain);
+            el.__yjCaptured = true;
+            el.muted = false;
+            el.volume = 1;
+          } catch(e){}
+        });
+      } catch(e){}
+    }
+
+    if (window.HTMLMediaElement && HTMLMediaElement.prototype && HTMLMediaElement.prototype.play){
+      const origPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function(){
+        captureMedia();
+        return origPlay.apply(this, arguments);
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      captureMedia();
+      setInterval(captureMedia, 250);
+    });
+    window.addEventListener('load', captureMedia);
+    setTimeout(captureMedia, 40);
   } catch(e){}
 })();
 <\/script>`;
@@ -608,7 +693,6 @@ function injectBridge(html){
   return html + bridge;
 }
 
-/* Analyze HTML/JS/CSS/Audio to calculate exact runtime */
 function analyzeHTMLRuntime(html){
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, 'text/html');
@@ -642,7 +726,6 @@ function analyzeHTMLRuntime(html){
     if (v > maxJsSec && v <= 1500) maxJsSec = v;
   }
 
-  // Detect <audio> / <video> source
   let detectedAudioSrc = '';
   let mediaSec = 0;
   const audioTag = doc.querySelector('audio, video');
@@ -665,11 +748,10 @@ function analyzeHTMLRuntime(html){
     detected = mediaSec; source = 'Media Duration';
   } else {
     detected = Math.max(readSec + Math.round(maxCssSec * 0.5), maxCssSec, 12);
-    source = words > 15 ? 'Text + CSS Animation Cycle' : 'CSS Scene Cycle';
+    source = words > 15 ? 'Text + CSS Cycle' : 'CSS Scene Cycle';
   }
 
   detected = clamp(Math.round(detected), 5, 1500);
-
   return {
     seconds: detected,
     readSec: Math.round(readSec),
@@ -708,40 +790,15 @@ function loadHTML(html, filename){
     setDurationUI(info.seconds);
   }
 
-  // Load actual HTML via same-origin Blob URL so parent can capture DOM/canvas safely
-  const injected = injectBridge(html);
-  const blob = new Blob([injected], { type: 'text/html' });
-  const blobUrl = URL.createObjectURL(blob);
-
-  monitorBox.style.display = 'flex';
-  stageEmpty.style.display = 'none';
-  stage.style.display = 'none';
-
-  liveIframe.src = blobUrl;
-  updateMonitorAspect();
+  // Update placeholder text (NO live iframe loading)
+  stageEmpty.innerHTML =
+    `◈ <b>HTML Loaded (Silent Mode)</b><br>` +
+    `File: ${filename} · Runtime: ${fmtTime(info.seconds)}<br>` +
+    `Live playback band hai. <span class="ok">RECORD</span> dabate hi scene record hoga.`;
 
   $('generateBtn').disabled = false;
-  toast('✅ Live HTML Loaded — Runtime: ' + fmtTime(info.seconds));
+  toast('✅ HTML Loaded — Silent Ready (' + fmtTime(info.seconds) + ')');
 }
-
-function updateMonitorAspect(){
-  const [w, h] = RATIOS[state.ratio];
-  const wrap = $('stageWrap');
-  const maxW = wrap.clientWidth || 600;
-  const aspect = w / h;
-  const mw = maxW;
-  const mh = Math.round(mw / aspect);
-  monitorBox.style.width = mw + 'px';
-  monitorBox.style.height = Math.min(mh, 620) + 'px';
-  liveIframe.style.width = w + 'px';
-  liveIframe.style.height = h + 'px';
-  const scale = Math.min(mw / w, Math.min(mh, 620) / h);
-  liveIframe.style.transform = `scale(${scale})`;
-}
-
-addEventListener('resize', () => {
-  if (monitorBox.style.display !== 'none') updateMonitorAspect();
-});
 
 /* ------------------------------------------------------------
    4. UI CONTROLS
@@ -794,7 +851,6 @@ $('ratioSeg').addEventListener('click', e => {
   [...$('ratioSeg').children].forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   state.ratio = btn.dataset.ratio;
-  updateMonitorAspect();
 });
 
 $('audioSeg').addEventListener('click', e => {
@@ -806,7 +862,7 @@ $('audioSeg').addEventListener('click', e => {
   if (state.audioMode === 'custom') $('audioInput').click();
 });
 
-$('audioInput').addEventListener('change', async e => {
+$('audioInput').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
   state.customAudioFile = f;
@@ -815,7 +871,7 @@ $('audioInput').addEventListener('change', async e => {
   lbl.classList.add('show');
   toast('🎧 Audio selected');
 
-  // Auto-read duration of uploaded audio and sync timeline if in Auto mode
+  // Auto-sync duration with uploaded audio
   try {
     const url = URL.createObjectURL(f);
     const a = new Audio();
@@ -836,161 +892,89 @@ $('audioInput').addEventListener('change', async e => {
 });
 
 /* ------------------------------------------------------------
-   5. ZERO-BUZZ AUDIO ENGINE (Seamless Loop AudioBuffer + Clean HTML/Custom Audio)
+   5. SILENT AUDIO ENGINE (Parent side for soft pad / custom / mute)
+   NOTE: Connected ONLY to audioDest (MediaStreamDestination), NOT to speakers!
 ------------------------------------------------------------ */
 let audioCtx = null;
 let masterGain = null;
 let audioDest = null;
 let activeSources = [];
-let parentAudioEl = null;
-let mediaSourceNode = null;
 
-/* Create a 8-second seamless stereo AudioBuffer (exact integer cycles -> zero clicks, zero buzz) */
+function createSilentBuffer(ctx){
+  return ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
+}
+
 function createSeamlessAmbientBuffer(ctx){
   const sr = ctx.sampleRate;
   const dur = 8.0;
   const len = Math.floor(sr * dur);
   const buf = ctx.createBuffer(2, len, sr);
-
-  // Frequencies chosen to be exact multiples of 1/8s (0.125 Hz) so loop boundary is perfectly continuous
   const freqs = [65.5, 131.0, 196.0, 262.0, 392.0];
-  const gains = [0.035, 0.030, 0.024, 0.018, 0.010];
+  const gains = [0.032, 0.028, 0.022, 0.016, 0.009];
 
   for (let ch = 0; ch < 2; ch++){
     const data = buf.getChannelData(ch);
     const phaseShift = ch === 0 ? 0 : 0.18;
     for (let i = 0; i < len; i++){
       const t = i / sr;
-      // Smooth sinusoidal envelope that is 0 at both ends -> 100% seamless crossfade with zero pop
       const env = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / dur);
       let sample = 0;
       for (let k = 0; k < freqs.length; k++){
-        const f = freqs[k] * (ch === 0 ? 1 : 1.002); // gentle stereo width
+        const f = freqs[k] * (ch === 0 ? 1 : 1.002);
         sample += Math.sin(2 * Math.PI * f * t + phaseShift + k * 0.6) * gains[k];
       }
-      data[i] = sample * env * 0.42;
+      data[i] = sample * env * 0.45;
     }
   }
   return buf;
 }
 
-/* Create silent loop buffer to keep Opus track alive cleanly */
-function createSilentBuffer(ctx){
-  const len = Math.floor(ctx.sampleRate * 1.0);
-  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-  return buf;
-}
-
-async function setupAudio(totalDuration){
+async function setupParentAudio(){
   const AC = window.AudioContext || window.webkitAudioContext;
   audioCtx = new AC();
   if (audioCtx.state === 'suspended') await audioCtx.resume();
 
-  masterGain = audioCtx.createGain();
-  masterGain.gain.value = 0.85;
-
-  // Gentle lowpass to remove any harsh digital artifacts
-  const lp = audioCtx.createBiquadFilter();
-  lp.type = 'lowpass';
-  lp.frequency.value = 4200;
-  lp.Q.value = 0.5;
-
-  const comp = audioCtx.createDynamicsCompressor();
-  comp.threshold.value = -18;
-  comp.knee.value = 24;
-  comp.ratio.value = 4;
-
-  masterGain.connect(lp);
-  lp.connect(comp);
-  comp.connect(audioCtx.destination);
-
   audioDest = audioCtx.createMediaStreamDestination();
-  comp.connect(audioDest);
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.9;
+  masterGain.connect(audioDest); // NOT connected to audioCtx.destination => ZERO speaker sound
 
-  // Always connect a silent loop to keep audio track active
-  const silentSrc = audioCtx.createBufferSource();
-  silentSrc.buffer = createSilentBuffer(audioCtx);
-  silentSrc.loop = true;
-  silentSrc.connect(audioDest);
-  silentSrc.start();
-  activeSources.push(silentSrc);
+  // Keep-alive silent buffer
+  const sil = audioCtx.createBufferSource();
+  sil.buffer = createSilentBuffer(audioCtx);
+  sil.loop = true;
+  sil.connect(audioDest);
+  sil.start();
+  activeSources.push(sil);
 
-  if (state.audioMode === 'mute'){
-    return; // pure silent clean track
-  }
+  if (state.audioMode === 'mute') return;
 
   if (state.audioMode === 'soft'){
-    const ambSrc = audioCtx.createBufferSource();
-    ambSrc.buffer = createSeamlessAmbientBuffer(audioCtx);
-    ambSrc.loop = true;
-    const g = audioCtx.createGain();
-    g.gain.value = 0.9;
-    ambSrc.connect(g);
-    g.connect(masterGain);
-    ambSrc.start();
-    activeSources.push(ambSrc);
+    const amb = audioCtx.createBufferSource();
+    amb.buffer = createSeamlessAmbientBuffer(audioCtx);
+    amb.loop = true;
+    amb.connect(masterGain);
+    amb.start();
+    activeSources.push(amb);
     return;
   }
 
-  // Custom uploaded audio file
   if (state.audioMode === 'custom' && state.customAudioFile){
     try {
       const buf = await audioCtx.decodeAudioData(await state.customAudioFile.arrayBuffer());
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
-      src.loop = (buf.duration < totalDuration);
+      src.loop = true;
       src.connect(masterGain);
       src.start();
       activeSources.push(src);
-      return;
     } catch(err){
-      console.warn('Custom audio decode failed:', err);
-    }
-  }
-
-  // HTML Inbuilt Audio mode
-  if (state.audioMode === 'html'){
-    try {
-      const idoc = recordIframe.contentDocument;
-      const iwin = recordIframe.contentWindow;
-
-      // 1. Check if HTML has an <audio> or <video> element with src
-      if (idoc){
-        const mediaEl = idoc.querySelector('audio, video');
-        if (mediaEl && (mediaEl.src || mediaEl.currentTime >= 0)){
-          // Mirror into parent audio element for clean direct capture
-          const srcUrl = mediaEl.currentSrc || mediaEl.src;
-          if (srcUrl && !srcUrl.startsWith('about:')){
-            parentAudioEl = new Audio(srcUrl);
-            parentAudioEl.crossOrigin = 'anonymous';
-            parentAudioEl.loop = true;
-            mediaSourceNode = audioCtx.createMediaElementSource(parentAudioEl);
-            mediaSourceNode.connect(masterGain);
-            await parentAudioEl.play().catch(()=>{});
-          }
-        }
-      }
-
-      // 2. Also capture iframe's WebAudio destination if used
-      if (iwin && iwin.__yjAudioDest && iwin.__yjAudioDest.stream){
-        const tracks = iwin.__yjAudioDest.stream.getAudioTracks();
-        tracks.forEach(track => {
-          const ms = new MediaStream([track]);
-          const srcNode = audioCtx.createMediaStreamSource(ms);
-          srcNode.connect(masterGain);
-        });
-      }
-    } catch(err){
-      console.warn('HTML audio bridge note:', err);
+      console.warn('Custom audio decode error:', err);
     }
   }
 }
 
-function teardownAudio(){
-  if (parentAudioEl){
-    try { parentAudioEl.pause(); parentAudioEl.src = ''; } catch(e){}
-    parentAudioEl = null;
-  }
+function teardownParentAudio(){
   activeSources.forEach(s => { try { s.stop(); } catch(e){} });
   activeSources = [];
   if (audioCtx){
@@ -999,11 +983,10 @@ function teardownAudio(){
   }
   masterGain = null;
   audioDest = null;
-  mediaSourceNode = null;
 }
 
 /* ------------------------------------------------------------
-   6. TRUE LIVE HTML SCENE COMPOSITOR (Never replaces scene with fake intro!)
+   6. REAL HTML COMPOSITOR (No black bars, no fake slides)
 ------------------------------------------------------------ */
 function roundRect(ctx, x, y, w, h, r){
   r = Math.min(r, w/2, h/2);
@@ -1016,38 +999,46 @@ function roundRect(ctx, x, y, w, h, r){
   ctx.closePath();
 }
 
-/* Accurate direct DOM painter for fallback / instant first frame */
 function drawDOMDirect(doc, ctx, W, H){
   const body = doc.body;
   if (!body) return;
-
   const win = doc.defaultView || window;
+  const htmlStyle = win.getComputedStyle(doc.documentElement || body);
   const bodyStyle = win.getComputedStyle(body);
 
   ctx.save();
 
-  // 1. Paint body background color / gradient / image
-  const bgColor = bodyStyle.backgroundColor;
-  const bgImg = bodyStyle.backgroundImage;
+  // 1. Base background
+  const bgImg = bodyStyle.backgroundImage && bodyStyle.backgroundImage !== 'none'
+    ? bodyStyle.backgroundImage
+    : (htmlStyle.backgroundImage && htmlStyle.backgroundImage !== 'none' ? htmlStyle.backgroundImage : '');
 
-  if (bgImg && bgImg.includes('gradient')){
-    // Parse simple linear-gradient colors
+  if (bgImg && (bgImg.includes('gradient'))){
     const colors = bgImg.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi);
     if (colors && colors.length >= 2){
-      const g = ctx.createLinearGradient(0, 0, W, H);
-      colors.forEach((c, i) => g.addColorStop(i / (colors.length - 1), c));
-      ctx.fillStyle = g;
+      if (/radial-gradient/i.test(bgImg)){
+        const rg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.72);
+        colors.forEach((c,i) => rg.addColorStop(i/(colors.length-1), c));
+        ctx.fillStyle = rg;
+      } else {
+        const lg = ctx.createLinearGradient(0, 0, W, H);
+        colors.forEach((c,i) => lg.addColorStop(i/(colors.length-1), c));
+        ctx.fillStyle = lg;
+      }
     } else {
-      ctx.fillStyle = '#06070c';
+      ctx.fillStyle = '#07080d';
     }
   } else {
-    ctx.fillStyle = (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent')
-      ? bgColor : '#06070c';
+    const bCol = bodyStyle.backgroundColor;
+    const hCol = htmlStyle.backgroundColor;
+    ctx.fillStyle = (bCol && bCol !== 'rgba(0, 0, 0, 0)' && bCol !== 'transparent')
+      ? bCol
+      : ((hCol && hCol !== 'rgba(0, 0, 0, 0)' && hCol !== 'transparent') ? hCol : '#07080d');
   }
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Paint visual elements
-  const els = body.querySelectorAll('h1,h2,h3,h4,p,span,div,section,header,footer,blockquote,li,svg,img');
+  // 2. Paint DOM elements
+  const els = body.querySelectorAll('h1,h2,h3,h4,p,span,div,section,header,footer,blockquote,li');
   els.forEach(el => {
     const st = win.getComputedStyle(el);
     if (st.display === 'none' || st.visibility === 'hidden') return;
@@ -1057,18 +1048,23 @@ function drawDOMDirect(doc, ctx, W, H){
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return;
 
-    // Background box
+    // Box bg
     if (st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)' && st.backgroundColor !== 'transparent'){
       ctx.save();
-      ctx.globalAlpha = (isNaN(op) ? 1 : op) * 0.9;
+      ctx.globalAlpha = (isNaN(op) ? 1 : op);
       ctx.fillStyle = st.backgroundColor;
       const rad = parseFloat(st.borderRadius) || 0;
       roundRect(ctx, r.left, r.top, r.width, r.height, rad);
       ctx.fill();
+      if (st.border && !st.border.includes('0px') && st.borderColor !== 'rgba(0, 0, 0, 0)'){
+        ctx.strokeStyle = st.borderColor;
+        ctx.lineWidth = Math.min(4, parseFloat(st.borderWidth) || 1);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    // Direct text
+    // Direct text nodes
     let directText = '';
     for (const n of el.childNodes){
       if (n.nodeType === 3 && n.textContent.trim()) directText += ' ' + n.textContent.trim();
@@ -1080,10 +1076,11 @@ function drawDOMDirect(doc, ctx, W, H){
       ctx.globalAlpha = isNaN(op) ? 1 : op;
       ctx.fillStyle = st.color || '#ffffff';
       const fontSize = parseFloat(st.fontSize) || 18;
-      ctx.font = `${st.fontWeight || 600} ${fontSize}px ${st.fontFamily || 'Rajdhani, sans-serif'}`;
-      ctx.textAlign = (st.textAlign === 'center' || st.textAlign === 'start' && win.getComputedStyle(body).textAlign === 'center')
-        ? 'center'
-        : (st.textAlign === 'right' ? 'right' : 'left');
+      const fontFamily = st.fontFamily || 'Rajdhani, sans-serif';
+      ctx.font = `${st.fontWeight || 600} ${fontSize}px ${fontFamily}`;
+
+      const align = st.textAlign;
+      ctx.textAlign = (align === 'center') ? 'center' : (align === 'right' ? 'right' : 'left');
       ctx.textBaseline = 'top';
 
       if (st.textShadow && st.textShadow !== 'none'){
@@ -1103,7 +1100,7 @@ function drawDOMDirect(doc, ctx, W, H){
       if (line) lines.push(line);
 
       const lh = fontSize * 1.25;
-      const tx = ctx.textAlign === 'center' ? r.left + r.width / 2
+      const tx = ctx.textAlign === 'center' ? r.left + r.width/2
                : (ctx.textAlign === 'right' ? r.right : r.left);
 
       lines.slice(0, 10).forEach((l, i) => {
@@ -1116,12 +1113,11 @@ function drawDOMDirect(doc, ctx, W, H){
   ctx.restore();
 }
 
-/* Main frame capture for a given timestamp */
 async function captureSceneFrame(elapsed, ctx, W, H){
   const idoc = recordIframe.contentDocument;
 
-  // Throttle html2canvas so mobile doesn't freeze & audio never glitches
-  if (!state.snapFailed && typeof html2canvas === 'function' && idoc && idoc.body){
+  // 1. Trigger html2canvas snapshot periodically (non-blocking)
+  if (!state.snapFailed && typeof html2canvas === 'function' && idoc && idoc.documentElement){
     if (!state.snapBusy && (elapsed - state.lastSnapTime >= 0.11)){
       state.snapBusy = true;
       state.lastSnapTime = elapsed;
@@ -1129,12 +1125,14 @@ async function captureSceneFrame(elapsed, ctx, W, H){
       if (offscreenSnap.width !== W) offscreenSnap.width = W;
       if (offscreenSnap.height !== H) offscreenSnap.height = H;
 
-      html2canvas(idoc.body, {
+      html2canvas(idoc.documentElement, {
         canvas: offscreenSnap,
         width: W,
         height: H,
         windowWidth: W,
         windowHeight: H,
+        scrollX: 0,
+        scrollY: 0,
         scale: 1,
         backgroundColor: null,
         useCORS: true,
@@ -1151,17 +1149,17 @@ async function captureSceneFrame(elapsed, ctx, W, H){
     }
   }
 
-  // Base layer: actual captured scene
+  // 2. Base background fill to prevent flicker
+  ctx.fillStyle = '#05060b';
+  ctx.fillRect(0, 0, W, H);
+
   if (state.lastSnap){
     ctx.drawImage(state.lastSnap, 0, 0, W, H);
   } else if (idoc){
     drawDOMDirect(idoc, ctx, W, H);
-  } else {
-    ctx.fillStyle = '#04070f';
-    ctx.fillRect(0, 0, W, H);
   }
 
-  // Overlay live <canvas> particles/3D layers inside HTML at full 30fps
+  // 3. Overlay live <canvas> elements at full 30fps (particles / 3D animations stay smooth)
   if (idoc){
     const canvases = idoc.querySelectorAll('canvas');
     canvases.forEach(c => {
@@ -1174,17 +1172,7 @@ async function captureSceneFrame(elapsed, ctx, W, H){
     });
   }
 
-  // Subtle progress line at bottom (does not cover scene)
-  const barH = Math.max(4, Math.round(H * 0.005));
-  const total = getFinalDuration();
-  const pw = W * clamp(elapsed / Math.max(1, total), 0, 1);
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.fillRect(0, H - barH, W, barH);
-  const pg = ctx.createLinearGradient(0, 0, W, 0);
-  pg.addColorStop(0, '#00e5ff');
-  pg.addColorStop(1, '#00ffa3');
-  ctx.fillStyle = pg;
-  ctx.fillRect(0, H - barH, pw, barH);
+  // NOTE: No extra fake progress bar / watermark drawn over scene — 100% pure HTML scene
 }
 
 function getFinalDuration(){
@@ -1259,16 +1247,15 @@ async function startRender(){
   state.snapFailed = false;
   state.lastSnapTime = -999;
 
-  // Pause decorative page background to free 100% mobile CPU for HTML capture
   bgPaused = true;
 
   generateBtn.disabled = true;
-  generateBtn.textContent = '⏳ RECORDING ACTUAL HTML…';
+  generateBtn.textContent = '⏳ RECORDING SILENTLY…';
   cancelBtn.style.display = 'block';
   progressBox.classList.add('show');
   resultBox.classList.remove('show');
   pbarFill.style.width = '0%';
-  statusText.textContent = 'Loading actual HTML scene…';
+  statusText.textContent = 'Preparing offscreen HTML scene…';
   statusPct.textContent = '0%';
 
   await acquireWakeLock();
@@ -1278,7 +1265,7 @@ async function startRender(){
   stage.width = VW;
   stage.height = VH;
 
-  // Prepare exact-size record iframe offscreen
+  // Exact-size offscreen iframe (1:1 pixel mapping, no CSS scale mismatch!)
   recordIframe.style.width = VW + 'px';
   recordIframe.style.height = VH + 'px';
 
@@ -1287,35 +1274,57 @@ async function startRender(){
   const blobUrl = URL.createObjectURL(blob);
   recordIframe.src = blobUrl;
 
-  // Wait for iframe to load & first render
+  // Wait for iframe load + initial render
   await new Promise(resolve => {
     let done = false;
-    const finish = () => { if (!done){ done = true; setTimeout(resolve, 550); } };
+    const finish = () => { if (!done){ done = true; setTimeout(resolve, 500); } };
     recordIframe.onload = finish;
-    setTimeout(finish, 1200);
+    setTimeout(finish, 1500);
   });
 
-  // Also mirror into visible monitor during recording and show stage canvas right in monitor box
-  // so user sees actual recorded scene live (never fake YJ blue screen!)
-  monitorBox.style.display = 'none';
+  // Try resume iframe audio context if suspended (silent capture)
+  try {
+    const iwin = recordIframe.contentWindow;
+    if (iwin && iwin.__yjAudioCtx && iwin.__yjAudioCtx.state === 'suspended'){
+      iwin.__yjAudioCtx.resume().catch(()=>{});
+    }
+  } catch(e){}
+
+  // Show canvas stage during recording (hides placeholder, hides old result)
   stageEmpty.style.display = 'none';
   stage.style.display = 'block';
 
-  // Pre-render first actual scene frame before starting MediaRecorder
+  // Pre-render first actual scene frame BEFORE starting recorder
   await captureSceneFrame(0.05, vctx, VW, VH);
 
-  // Setup clean zero-buzz audio
-  try {
-    await setupAudio(totalDuration);
-  } catch(err){
-    console.warn('Audio note:', err);
+  // Setup parent audio ONLY if not using HTML audio
+  if (state.audioMode !== 'html'){
+    try {
+      await setupParentAudio();
+    } catch(err){
+      console.warn('Parent audio setup error:', err);
+    }
   }
 
   // Build output stream
   const stream = stage.captureStream(30);
-  if (audioDest && audioDest.stream){
-    audioDest.stream.getAudioTracks().forEach(track => {
-      if (track.readyState === 'live') stream.addTrack(track);
+
+  if (state.audioMode === 'html'){
+    // Pull captured audio tracks from offscreen iframe (routed silently via bridge)
+    try {
+      const iwin = recordIframe.contentWindow;
+      if (iwin && iwin.__yjAudioDest && iwin.__yjAudioDest.stream){
+        const tracks = iwin.__yjAudioDest.stream.getAudioTracks();
+        tracks.forEach(t => {
+          if (t.readyState === 'live') stream.addTrack(t);
+        });
+      }
+    } catch(e){
+      console.warn('HTML audio track capture note:', e);
+    }
+  } else if (audioDest && audioDest.stream){
+    audioDest.stream.getAudioTracks().forEach(t => {
+      if (t.readyState === 'live') stream.addTrack(t);
     });
   }
 
@@ -1334,7 +1343,7 @@ async function startRender(){
 
   mediaRecorder.onerror = e => {
     console.error('MediaRecorder error:', e);
-    toast('❌ Recording error — phir se try karein');
+    toast('❌ Recording error — dobara try karein');
     stopRenderEngine(true);
   };
 
@@ -1345,7 +1354,7 @@ async function startRender(){
   mediaRecorder.start(1000);
 
   renderStartPerf = performance.now();
-  statusText.textContent = 'Recording actual HTML scene…';
+  statusText.textContent = 'Recording silently (speaker muted)…';
 
   async function loop(){
     if (state.cancel){
@@ -1375,12 +1384,12 @@ function updateProgress(p, elapsed, total){
   const pct = clamp(p, 0, 1) * 100;
   pbarFill.style.width = pct.toFixed(2) + '%';
   statusPct.textContent = Math.floor(pct) + '%';
-  statusText.textContent = 'LIVE ' + fmtTime(elapsed) + ' / ' + fmtTime(total);
+  statusText.textContent = 'REC ' + fmtTime(elapsed) + ' / ' + fmtTime(total);
 }
 
 function stopRenderEngine(wasCancelled){
   if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
-  teardownAudio();
+  teardownParentAudio();
   releaseWakeLock();
 
   if (mediaRecorder && mediaRecorder.state !== 'inactive'){
@@ -1398,6 +1407,12 @@ function stopRenderEngine(wasCancelled){
 function finishRender(mimeType){
   const elapsed = (performance.now() - renderStartPerf) / 1000;
   const total = getFinalDuration();
+
+  // Cleanup iframe so no background audio/animation keeps running
+  try {
+    recordIframe.onload = null;
+    recordIframe.src = 'about:blank';
+  } catch(e){}
 
   if (!state.cancel && elapsed < Math.min(2, total * 0.4) && recordedChunks.length === 0){
     toast('❌ Recording early stop ho gayi — dobara try karein');
@@ -1426,11 +1441,11 @@ function finishRender(mimeType){
   downloadBtn.download = safeName + '_' + Math.round(total) + 's_' + state.ratio.replace(':','x') + '.webm';
 
   resultBox.classList.add('show');
-  statusText.textContent = '✔ Actual HTML Video Ready';
+  statusText.textContent = '✔ Real HTML Video Ready';
   statusPct.textContent = '100%';
   pbarFill.style.width = '100%';
   endRenderUI();
-  toast('🎉 Actual Live Scene Video Ready! Download karein');
+  toast('🎉 Real Video Ready! Neeche download karein');
 }
 
 function endRenderUI(){
@@ -1439,17 +1454,16 @@ function endRenderUI(){
   bgPaused = false;
 
   generateBtn.disabled = false;
-  generateBtn.textContent = '⚡ RECORD LIVE HTML SCENE';
+  generateBtn.textContent = '⚡ RECORD REAL VIDEO (SILENT)';
   cancelBtn.style.display = 'none';
 
   stage.style.display = 'none';
-  monitorBox.style.display = 'flex';
-  updateMonitorAspect();
+  stageEmpty.style.display = 'block';
 }
 
 /* Init */
 setDurationUI(15);
-console.log('%c YJ VIDEOFORGE v3 — True Live HTML Recorder ', 'background:#00e5ff;color:#02121a;font-weight:900;padding:5px 10px;border-radius:5px;');
+console.log('%c YJ VIDEOFORGE v4 — Silent Real HTML Recorder ', 'background:#00e5ff;color:#02121a;font-weight:900;padding:5px 10px;border-radius:5px;');
 console.log('Developed by Yusuf Jamshed | https://www.youtube.com/@yusufjamshed | yusufjamshed4@gmail.com');
 
 })();
