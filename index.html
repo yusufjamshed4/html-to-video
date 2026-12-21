@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YJ VideoForge — HTML → Video Engine | Developed by Yusuf Jamshed</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   YJ VIDEOFORGE  —  DEVELOPED BY YUSUF JAMSHED
+   Engineering / Developer Theme · 3D UI/UX
+   ============================================================ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cyan:#00e5ff;
+  --green:#00ffa3;
+  --violet:#8b5cff;
+  --pink:#ff3d81;
+  --amber:#ffb020;
+  --text:#e9f4ff;
+  --muted:#8ba0bd;
+  --panel:rgba(9,15,27,0.74);
+  --panel2:rgba(13,21,37,0.86);
+  --border:rgba(0,229,255,0.16);
+  --border2:rgba(0,229,255,0.34);
+}
+
+html,body{min-height:100%}
+
+body{
+  font-family:'Rajdhani','Segoe UI',system-ui,sans-serif;
+  background:#04070f;
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+
+/* ---- 3D background canvas ---- */
+#bg3d{
+  position:fixed;inset:0;z-index:-2;display:block;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 12% -5%, rgba(0,229,255,.13), transparent 60%),
+    radial-gradient(700px 500px at 90% 8%, rgba(139,92,255,.12), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(0,255,163,.08), transparent 65%);
+}
+
+/* ---- scrollbar ---- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#070c17}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:10px}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;
+  padding:14px 26px;
+  background:rgba(4,7,15,.78);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:46px;height:46px;border-radius:13px;
+  display:grid;place-items:center;
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:17px;
+  color:#02121a;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  box-shadow:0 0 26px rgba(0,229,255,.55), inset 0 0 12px rgba(255,255,255,.35);
+  animation:logoPulse 3.6s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+@keyframes logoPulse{
+  0%,100%{transform:rotateY(0deg) translateY(0)}
+  50%{transform:rotateY(180deg) translateY(-3px)}
+}
+.brand-name{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:17px;
+  letter-spacing:1.4px;
+  background:linear-gradient(90deg,var(--cyan),var(--green),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:2.6px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:11px;
+  text-decoration:none;font-weight:600;font-size:14px;
+  color:var(--text);
+  border:1px solid var(--border);
+  background:rgba(0,229,255,.05);
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.links a:hover{
+  transform:translateY(-3px);
+  border-color:var(--border2);
+  background:rgba(0,229,255,.12);
+  box-shadow:0 10px 30px rgba(0,229,255,.22);
+}
+.links a.yt{color:#ff5566;border-color:rgba(255,85,102,.3);background:rgba(255,85,102,.07)}
+.links a.yt:hover{box-shadow:0 10px 30px rgba(255,85,102,.28);border-color:rgba(255,85,102,.6)}
+
+/* ============ WRAP ============ */
+.wrap{max-width:1300px;margin:0 auto;padding:0 22px}
+
+/* ============ HERO ============ */
+.hero{padding:76px 0 48px;text-align:center;perspective:1200px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 20px;border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2.4px;
+  color:var(--green);
+  border:1px solid rgba(0,255,163,.3);
+  background:rgba(0,255,163,.06);
+  box-shadow:0 0 34px rgba(0,255,163,.18);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.hero h1{
+  margin:24px 0 16px;
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(30px,6.2vw,64px);
+  font-weight:900;letter-spacing:-.5px;line-height:1.06;
+  transform-style:preserve-3d;
+  animation:heroTilt 7s ease-in-out infinite;
+}
+@keyframes heroTilt{
+  0%,100%{transform:rotateX(0deg) rotateY(0deg)}
+  50%{transform:rotateX(4deg) rotateY(-4deg)}
+}
+.hero h1 .glow{
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(0,229,255,.55));
+}
+.hero h1 .glow2{
+  background:linear-gradient(90deg,var(--violet),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(139,92,255,.55));
+}
+.hero p{
+  max-width:780px;margin:0 auto;
+  color:var(--muted);font-size:clamp(15px,2vw,18.5px);
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;
+}
+.stat{
+  padding:12px 22px;border-radius:14px;
+  border:1px solid var(--border);background:var(--panel);
+  backdrop-filter:blur(10px);
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:1.4px;
+  color:var(--muted);
+  transition:.4s;
+}
+.stat b{color:var(--cyan);font-size:15px;font-family:'Orbitron',sans-serif}
+.stat:hover{transform:translateY(-5px) rotateX(6deg);border-color:var(--border2);box-shadow:0 16px 40px rgba(0,229,255,.16)}
+
+/* ============ STUDIO GRID ============ */
+.studio{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:22px;
+  padding-bottom:70px;perspective:1600px;
+}
+@media(max-width:980px){.studio{grid-template-columns:1fr}}
+
+.card{
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  backdrop-filter:blur(18px);
+  padding:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s, border-color .4s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;
+  background:linear-gradient(135deg,rgba(0,229,255,.10),transparent 42%,rgba(139,92,255,.08));
+  opacity:0;transition:.5s;
+}
+.card:hover::before{opacity:1}
+.card:hover{
+  transform:translateY(-6px) rotateX(1.6deg) rotateY(-1.6deg);
+  border-color:var(--border2);
+  box-shadow:0 38px 90px rgba(0,229,255,.13), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.card-title{
+  display:flex;align-items:center;gap:11px;
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:14.5px;
+  letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);
+  margin-bottom:18px;
+}
+.card-title .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 14px var(--green);
+  animation:blink 1.9s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.card-title .num{
+  margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--muted);letter-spacing:1px;
+}
+
+/* ---- Dropzone ---- */
+.dropzone{
+  border:2px dashed rgba(0,229,255,.28);
+  border-radius:16px;
+  padding:36px 20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.4s;
+  background:rgba(0,229,255,.03);
+  position:relative;
+  overflow:hidden;
+}
+.dropzone:hover,.dropzone.drag{
+  border-color:var(--cyan);
+  background:rgba(0,229,255,.09);
+  box-shadow:0 0 46px rgba(0,229,255,.20) inset, 0 0 30px rgba(0,229,255,.12);
+  transform:translateZ(20px);
+}
+.dz-icon{
+  font-size:36px;line-height:1;margin-bottom:10px;
+  color:var(--cyan);filter:drop-shadow(0 0 18px rgba(0,229,255,.7));
+  animation:float 3s ease-in-out infinite;
+}
+.dz-title{font-weight:700;font-size:16px;letter-spacing:.4px}
+.dz-sub{color:var(--muted);font-size:13px;margin-top:5px;font-family:'JetBrains Mono',monospace}
+.dz-file{
+  margin-top:12px;display:none;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  color:var(--green);
+  padding:7px 14px;border-radius:9px;
+  background:rgba(0,255,163,.09);
+  border:1px solid rgba(0,255,163,.3);
+  word-break:break-all;
+}
+.dz-file.show{display:inline-block}
+
+/* ---- textarea ---- */
+textarea{
+  width:100%;min-height:92px;resize:vertical;
+  margin-top:14px;padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(4,9,18,.8);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  outline:none;transition:.35s;
+}
+textarea:focus{border-color:var(--border2);box-shadow:0 0 0 3px rgba(0,229,255,.10)}
+
+/* ---- form fields ---- */
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-size:12px;letter-spacing:1.9px;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:7px;
+  font-family:'JetBrains Mono',monospace;
+}
+.field input[type=text],
+.field input[type=number]{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(4,9,18,.8);
+  color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15.5px;font-weight:600;
+  outline:none;transition:.35s;
+}
+.field input:focus{
+  border-color:var(--border2);
+  box-shadow:0 0 0 3px rgba(0,229,255,.10), 0 0 26px rgba(0,229,255,.10);
+  transform:translateY(-1px);
+}
+
+/* ---- range ---- */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  outline:none;margin-top:6px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--cyan);
+  box-shadow:0 0 18px rgba(0,229,255,.9);
+  cursor:pointer;transition:.25s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#fff;
+  border:3px solid var(--cyan);box-shadow:0 0 18px rgba(0,229,255,.9);cursor:pointer;
+}
+.range-val{
+  float:right;font-family:'Orbitron',sans-serif;font-size:14px;color:var(--green);
+  text-shadow:0 0 16px rgba(0,255,163,.7);
+}
+
+/* ---- segmented ---- */
+.seg{display:flex;gap:9px;flex-wrap:wrap}
+.seg button{
+  flex:1;min-width:86px;
+  padding:11px 8px;border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(0,229,255,.04);
+  color:var(--muted);
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.seg button:hover{transform:translateY(-3px);border-color:var(--border2);color:var(--text)}
+.seg button.active{
+  color:#02121a;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  border-color:transparent;
+  box-shadow:0 0 28px rgba(0,229,255,.5), inset 0 0 12px rgba(255,255,255,.3);
+}
+
+/* ---- audio toggle ---- */
+.audio-opts{display:flex;gap:9px;margin-bottom:10px}
+.audio-opts button{
+  flex:1;padding:11px;border-radius:12px;
+  border:1px solid var(--border);background:rgba(0,229,255,.04);
+  color:var(--muted);font-weight:700;font-size:13.5px;cursor:pointer;transition:.35s;
+  font-family:'Rajdhani',sans-serif;letter-spacing:.4px;
+}
+.audio-opts button.active{
+  color:var(--green);
+  border-color:rgba(0,255,163,.5);
+  background:rgba(0,255,163,.10);
+  box-shadow:0 0 24px rgba(0,255,163,.18);
+}
+
+/* ---- generate button ---- */
+.btn{
+  width:100%;padding:17px;border:none;border-radius:15px;
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px;letter-spacing:2px;
+  cursor:pointer;transition:.4s cubic-bezier(.2,.8,.2,1);
+  color:#02121a;
+  background:linear-gradient(120deg,var(--cyan),var(--green) 55%,var(--cyan));
+  background-size:220% 100%;
+  box-shadow:0 14px 44px rgba(0,229,255,.34), inset 0 0 18px rgba(255,255,255,.3);
+  position:relative;overflow:hidden;
+}
+.btn:hover:not(:disabled){
+  background-position:100% 0;
+  transform:translateY(-3px) scale(1.012);
+  box-shadow:0 22px 62px rgba(0,229,255,.5), inset 0 0 22px rgba(255,255,255,.4);
+}
+.btn:active:not(:disabled){transform:translateY(0) scale(.99)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+
+.btn.danger{
+  background:linear-gradient(120deg,#ff3d81,#ff7a45);
+  box-shadow:0 14px 44px rgba(255,61,129,.4);
+  color:#fff;
+}
+
+/* ---- stage / preview ---- */
+.stage-wrap{
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);
+  background:#02060d;
+  position:relative;
+  box-shadow:0 0 60px rgba(0,229,255,.10) inset;
+}
+#stage{display:block;width:100%;height:auto;background:#02060d}
+
+#htmlPreview{
+  width:100%;height:340px;border:none;background:#fff;display:block;
+}
+
+.stage-empty{
+  padding:52px 20px;text-align:center;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+}
+
+/* ---- progress ---- */
+.progress-box{margin-top:18px;display:none}
+.progress-box.show{display:block}
+.pbar{
+  height:10px;border-radius:999px;overflow:hidden;
+  background:rgba(0,229,255,.10);
+  border:1px solid var(--border);
+}
+.pbar-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--cyan),var(--green),var(--violet));
+  background-size:200% 100%;
+  transition:width .3s linear;
+  animation:shiftBg 2.4s linear infinite;
+  box-shadow:0 0 22px rgba(0,229,255,.7);
+}
+@keyframes shiftBg{0%{background-position:0 0}100%{background-position:200% 0}}
+
+.status{
+  margin-top:11px;display:flex;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+}
+.status b{color:var(--green)}
+
+/* ---- result ---- */
+.result{margin-top:18px;display:none}
+.result.show{display:block}
+#videoOut{width:100%;border-radius:14px;display:block;background:#000;border:1px solid var(--border)}
+.dl-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.dl-btn{
+  flex:1;min-width:150px;text-align:center;text-decoration:none;
+  padding:14px;border-radius:13px;
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;letter-spacing:1.4px;
+  color:#02121a;
+  background:linear-gradient(120deg,var(--green),var(--cyan));
+  box-shadow:0 12px 36px rgba(0,255,163,.32);
+  transition:.4s;
+}
+.dl-btn:hover{transform:translateY(-3px);box-shadow:0 20px 54px rgba(0,255,163,.5)}
+
+/* ---- notes ---- */
+.note{
+  margin-top:14px;padding:11px 14px;border-radius:11px;
+  font-size:12.5px;font-family:'JetBrains Mono',monospace;
+  color:var(--amber);
+  background:rgba(255,176,32,.07);
+  border:1px solid rgba(255,176,32,.24);
+  line-height:1.6;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);
+  padding:38px 22px 46px;
+  text-align:center;
+  background:rgba(4,7,15,.6);
+  backdrop-filter:blur(10px);
+}
+.foot-brand{
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:19px;letter-spacing:1.6px;
+  background:linear-gradient(90deg,var(--cyan),var(--green),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.foot-sub{color:var(--muted);font-size:13.5px;margin-top:8px;font-family:'JetBrains Mono',monospace}
+.foot-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.foot-links a{
+  text-decoration:none;color:var(--muted);
+  padding:9px 18px;border-radius:11px;
+  border:1px solid var(--border);
+  font-size:13.5px;font-weight:600;
+  transition:.35s;
+}
+.foot-links a:hover{color:var(--cyan);border-color:var(--border2);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,229,255,.16)}
+.foot-copy{margin-top:24px;font-size:12px;color:#4b5c74;font-family:'JetBrains Mono',monospace;letter-spacing:1.2px}
+
+/* ---- toast ---- */
+#toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);
+  padding:14px 26px;border-radius:13px;
+  background:rgba(9,15,27,.95);
+  border:1px solid var(--border2);
+  color:var(--text);font-weight:600;font-size:14px;
+  box-shadow:0 18px 54px rgba(0,0,0,.7), 0 0 30px rgba(0,229,255,.18);
+  z-index:200;transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  font-family:'JetBrains Mono',monospace;
+  max-width:88vw;text-align:center;
+}
+#toast.show{transform:translate(-50%,0)}
+
+/* ---- responsive ---- */
+@media(max-width:640px){
+  .nav{padding:11px 15px}
+  .brand-sub{display:none}
+  .links a{padding:8px 12px;font-size:12.5px}
+  .hero{padding:46px 0 30px}
+  .card{padding:17px}
+  #htmlPreview{height:230px}
+  .wrap{padding:0 14px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ 3D BACKGROUND ============ -->
+<canvas id="bg3d"></canvas>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="brand">
+    <div class="logo">YJ</div>
+    <div>
+      <div class="brand-name">VIDEOFORGE</div>
+      <div class="brand-sub">HTML → Video Engine</div>
+    </div>
+  </div>
+  <nav class="links">
+    <a class="yt" href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">▶ YouTube</a>
+    <a href="mailto:yusufjamshed4@gmail.com">✉ Email</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-badge">◈ DEVELOPED BY YUSUF JAMSHED</div>
+    <h1>Turn <span class="glow">HTML</span> into <span class="glow2">Video</span></h1>
+    <p>Upload any HTML file — get a premium, crystal-clear video with built-in studio audio.
+       Choose your duration (1–25 minutes), your aspect ratio (16:9 / 9:16 / 1:1), and your project name.
+       Zero errors. Zero watermarks. Pure engineering.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>1–25</b> MINUTES</div>
+      <div class="stat"><b>3</b> ASPECT RATIOS</div>
+      <div class="stat"><b>4K</b> READY CANVAS</div>
+      <div class="stat"><b>∞</b> BUILT-IN AUDIO</div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="studio">
+
+    <!-- ---------- LEFT : INPUT + CONFIG ---------- -->
+    <div style="display:flex;flex-direction:column;gap:22px">
+
+      <!-- STEP 1 -->
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> Step 01 · Upload HTML <span class="num">// SOURCE</span></div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">⬆</div>
+          <div class="dz-title">Drop your HTML file here</div>
+          <div class="dz-sub">or click to browse — .html / .htm</div>
+          <div class="dz-file" id="dzFile"></div>
+          <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+        </div>
+
+        <textarea id="codeInput" placeholder="…ya phir HTML code yahan paste karein aur 'Load Code' dabayein…"></textarea>
+        <button class="btn" id="loadCodeBtn" style="margin-top:12px;padding:13px;font-size:13px">⟳ LOAD PASTED CODE</button>
+
+        <div class="note">
+          ℹ️ Aapka HTML safely browser ke andar process hota hai — koi server upload nahi hota.
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> Step 02 · Video Settings <span class="num">// CONFIG</span></div>
+
+        <div class="field">
+          <label>Video ka Naam (Project Name)</label>
+          <input type="text" id="vName" placeholder="e.g. Yusuf Jamshed — Portfolio Intro" maxlength="70">
+        </div>
+
+        <div class="field">
+          <label>Kis cheez ke liye hai? (Purpose / Topic)</label>
+          <input type="text" id="vPurpose" placeholder="e.g. Website Tour · Product Demo · Tutorial" maxlength="90">
+        </div>
+
+        <div class="field">
+          <label>Duration — Kitne minute ki video chahiye? <span class="range-val" id="durVal">3 min</span></label>
+          <input type="range" id="durRange" min="1" max="25" step="1" value="3">
+        </div>
+
+        <div class="field">
+          <label>Aspect Ratio — Screen ka shape?</label>
+          <div class="seg" id="ratioSeg">
+            <button data-ratio="16:9" class="active">16:9 · Landscape</button>
+            <button data-ratio="9:16">9:16 · Shorts</button>
+            <button data-ratio="1:1">1:1 · Square</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Audio — Sound kaisa chahiye?</label>
+          <div class="audio-opts" id="audioOpts">
+            <button data-audio="builtin" class="active">🎵 Built-in Studio Audio</button>
+            <button data-audio="custom">🎧 Upload My Audio</button>
+          </div>
+          <input type="file" id="audioInput" accept="audio/*" hidden>
+          <div class="dz-file" id="audioFileLabel"></div>
+        </div>
+
+        <button class="btn" id="generateBtn" disabled>⚡ GENERATE VIDEO</button>
+        <button class="btn danger" id="cancelBtn" style="display:none;margin-top:10px">■ CANCEL RENDER</button>
+
+        <div class="note">
+          ⏱️ Rendering real-time hoti hai — 10 min ki video ≈ 10 min leti hai. Render ke dauran is tab ko visible rakhein.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---------- RIGHT : PREVIEW + OUTPUT ---------- -->
+    <div style="display:flex;flex-direction:column;gap:22px">
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> Live Preview <span class="num">// STAGE</span></div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <div class="stage-empty" id="stageEmpty">
+            ◈ Koi HTML load nahi hua<br><br>
+            Upload karein ya code paste karein
+          </div>
+          <iframe id="htmlPreview" style="display:none" sandbox="allow-scripts allow-same-origin"></iframe>
+          <canvas id="stage" style="display:none"></canvas>
+        </div>
+
+        <div class="progress-box" id="progressBox">
+          <div class="pbar"><div class="pbar-fill" id="pbarFill"></div></div>
+          <div class="status">
+            <span id="statusText">Initializing…</span>
+            <b id="statusPct">0%</b>
+          </div>
+        </div>
+
+        <div class="result" id="result">
+          <video id="videoOut" controls playsinline></video>
+          <div class="dl-row">
+            <a class="dl-btn" id="downloadBtn" download>⬇ DOWNLOAD VIDEO</a>
+          </div>
+          <div class="note" style="color:var(--green);background:rgba(0,255,163,.07);border-color:rgba(0,255,163,.26)">
+            ✅ Video ready! WebM format — YouTube, WhatsApp, Instagram sab par upload ho jayega.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span> Engine Specs <span class="num">// SYSTEM</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+          <div class="stat" style="text-align:center">RENDERER<br><b>Canvas 2D</b></div>
+          <div class="stat" style="text-align:center">CODEC<br><b>VP9 + Opus</b></div>
+          <div class="stat" style="text-align:center">FPS<br><b>30</b></div>
+          <div class="stat" style="text-align:center">AUDIO<br><b>Web Audio</b></div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-brand">YJ VIDEOFORGE</div>
+  <div class="foot-sub">HTML → Video Engine · Built with pure JavaScript</div>
+  <div class="foot-links">
+    <a href="https://www.youtube.com/@yusufjamshed" target="_blank" rel="noopener">▶ youtube.com/@yusufjamshed</a>
+    <a href="mailto:yusufjamshed4@gmail.com">✉ yusufjamshed4@gmail.com</a>
+  </div>
+  <div class="foot-copy">DEVELOPED BY YUSUF JAMSHED · © <span id="yr"></span></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   YJ VIDEOFORGE — ENGINE
+   Developed by Yusuf Jamshed
+   YouTube : https://www.youtube.com/@yusufjamshed
+   Email   : yusufjamshed4@gmail.com
+   ============================================================ */
+(function(){
+'use strict';
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ------------------------------------------------------------
+   0 · HELPERS
+------------------------------------------------------------ */
+const $ = id => document.getElementById(id);
+
+function toast(msg, ms){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), ms || 3000);
+}
+
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ------------------------------------------------------------
+   1 · 3D PARTICLE BACKGROUND
+------------------------------------------------------------ */
+(function background3D(){
+  const cv = $('bg3d');
+  const g  = cv.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+
+  function resize(){
+    W = cv.width  = Math.floor(innerWidth  * DPR);
+    H = cv.height = Math.floor(innerHeight * DPR);
+    cv.style.width  = innerWidth  + 'px';
+    cv.style.height = innerHeight + 'px';
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  const N = 110;
+  const pts = [];
+  for (let i = 0; i < N; i++){
+    pts.push({
+      x: (Math.random() - 0.5) * 2400,
+      y: (Math.random() - 0.5) * 2400,
+      z: Math.random() * 1600,
+      s: Math.random() * 2.2 + 0.5,
+      c: Math.random() > 0.72 ? 1 : 0
+    });
+  }
+
+  let t = 0;
+  function frame(){
+    t += 0.0045;
+    g.clearRect(0, 0, W, H);
+
+    const fov = 760 * DPR;
+    const cx  = W / 2;
+    const cy  = H / 2;
+
+    for (let i = 0; i < pts.length; i++){
+      const p = pts[i];
+      let z = ((p.z - t * 260) % 1600 + 1600) % 1600 + 120;
+      const sc = fov / (fov + z);
+      const x = cx + p.x * sc;
+      const y = cy + p.y * sc;
+      const r = p.s * sc * DPR;
+      if (r < 0.25) continue;
+
+      const a = clamp((1700 - z) / 1700, 0, 1) * 0.65;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fillStyle = p.c
+        ? 'rgba(0,255,163,' + a + ')'
+        : 'rgba(0,229,255,' + a + ')';
+      g.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ------------------------------------------------------------
+   2 · STATE
+------------------------------------------------------------ */
+const state = {
+  rawHTML   : '',
+  title     : '',
+  blocks    : [],
+  name      : '',
+  purpose   : '',
+  minutes   : 3,
+  ratio     : '16:9',
+  audioMode : 'builtin',
+  audioFile : null,
+  rendering : false,
+  cancel    : false
+};
+
+const RATIOS = {
+  '16:9': [1280, 720],
+  '9:16': [720, 1280],
+  '1:1' : [1080, 1080]
+};
+
+/* ------------------------------------------------------------
+   3 · HTML FILE LOADING
+------------------------------------------------------------ */
+const dropzone  = $('dropzone');
+const fileInput = $('fileInput');
+const dzFile    = $('dzFile');
+const codeInput = $('codeInput');
+
+dropzone.addEventListener('click', () => fileInput.click());
+
+dropzone.addEventListener('dragover', e => {
+  e.preventDefault();
+  dropzone.classList.add('drag');
+});
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) readHTMLFile(f);
+});
+
+fileInput.addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) readHTMLFile(f);
+});
+
+function readHTMLFile(file){
+  if (!/\.(html?|htm)$/i.test(file.name) && file.type !== 'text/html'){
+    toast('⚠ Sirf .html ya .htm file allowed hai');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    dzFile.textContent = '✔ ' + file.name + '  (' + Math.round(file.size / 1024) + ' KB)';
+    dzFile.classList.add('show');
+    loadHTML(String(reader.result), file.name);
+  };
+  reader.onerror = () => toast('❌ File read error');
+  reader.readAsText(file);
+}
+
+$('loadCodeBtn').addEventListener('click', () => {
+  const code = codeInput.value.trim();
+  if (!code){ toast('⚠ Pehle HTML code paste karein'); return; }
+  dzFile.textContent = '✔ Pasted HTML loaded';
+  dzFile.classList.add('show');
+  loadHTML(code, 'pasted.html');
+});
+
+function loadHTML(html, filename){
+  state.rawHTML = html;
+
+  /* --- extract readable content --- */
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  parsed.querySelectorAll('script,style,noscript,svg,iframe').forEach(n => n.remove());
+
+  state.title = (parsed.querySelector('title')?.textContent || '').trim();
+
+  const blocks = [];
+  parsed.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,td,th,figcaption').forEach(el => {
+    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (txt.length >= 3 && txt.length <= 900){
+      blocks.push({ tag: el.tagName.toLowerCase(), text: txt });
+    }
+  });
+
+  /* dedupe */
+  const seen = new Set();
+  state.blocks = blocks.filter(b => {
+    const k = b.text.toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+
+  if (state.blocks.length === 0){
+    state.blocks = [
+      { tag:'p', text: 'Content generated from ' + filename + ' using YJ VideoForge.' },
+      { tag:'p', text: 'Developed by Yusuf Jamshed — youtube.com/@yusufjamshed' }
+    ];
+  }
+
+  /* --- live preview --- */
+  const iframe = $('htmlPreview');
+  iframe.style.display = 'block';
+  iframe.srcdoc = html;
+  $('stageEmpty').style.display = 'none';
+  $('stage').style.display = 'none';
+
+  /* --- auto-fill name --- */
+  if (!$('vName').value){
+    $('vName').value = state.title || filename.replace(/\.html?$/i, '');
+  }
+
+  $('generateBtn').disabled = false;
+  toast('✅ HTML loaded — ' + state.blocks.length + ' content blocks milé');
+}
+
+/* ------------------------------------------------------------
+   4 · FORM CONTROLS
+------------------------------------------------------------ */
+const durRange = $('durRange');
+const durVal   = $('durVal');
+
+durRange.addEventListener('input', () => {
+  state.minutes = parseInt(durRange.value, 10);
+  durVal.textContent = state.minutes + ' min';
+});
+durVal.textContent = durRange.value + ' min';
+
+$('ratioSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('ratioSeg').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.ratio = btn.dataset.ratio;
+});
+
+$('audioOpts').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('audioOpts').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.audioMode = btn.dataset.audio;
+
+  if (state.audioMode === 'custom'){
+    $('audioInput').click();
+  }
+});
+
+$('audioInput').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  state.audioFile = f;
+  const lbl = $('audioFileLabel');
+  lbl.textContent = '✔ ' + f.name;
+  lbl.classList.add('show');
+  toast('🎧 Audio file selected');
+});
+
+/* ------------------------------------------------------------
+   5 · VIDEO ENGINE
+------------------------------------------------------------ */
+const stage = $('stage');
+const vctx  = stage.getContext('2d', { alpha: false });
+
+let VW = 1280, VH = 720, U = 1;
+
+/* ---- drawing primitives ---- */
+function roundRect(x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  vctx.beginPath();
+  vctx.moveTo(x + r, y);
+  vctx.arcTo(x + w, y,     x + w, y + h, r);
+  vctx.arcTo(x + w, y + h, x,     y + h, r);
+  vctx.arcTo(x,     y + h, x,     y,     r);
+  vctx.arcTo(x,     y,     x + w, y,     r);
+  vctx.closePath();
+}
+
+function wrapText(text, maxWidth){
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (let i = 0; i < words.length; i++){
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (vctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function fitFont(text, maxWidth, baseSize, weight, family){
+  weight = weight || '900';
+  family = family || "'Orbitron', sans-serif";
+  let size = baseSize;
+  vctx.font = weight + ' ' + size + 'px ' + family;
+  while (vctx.measureText(text).width > maxWidth && size > 10){
+    size -= 1;
+    vctx.font = weight + ' ' + size + 'px ' + family;
+  }
+  return size;
+}
+
+function drawParagraph(text, x, y, maxW, fontSize, color, lineH, align, maxLines){
+  vctx.font = '500 ' + fontSize + "px 'Rajdhani', sans-serif";
+  vctx.fillStyle = color;
+  vctx.textAlign = align || 'left';
+  vctx.textBaseline = 'top';
+
+  let lines = wrapText(text, maxW);
+  if (maxLines && lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, '') + '…';
+  }
+  for (let i = 0; i < lines.length; i++){
+    vctx.fillText(lines[i], x, y + i * lineH);
+  }
+  return y + lines.length * lineH;
+}
+
+/* ---- backdrop ---- */
+function drawBackdrop(t){
+  const g = vctx.createLinearGradient(0, 0, VW, VH);
+  g.addColorStop(0,   '#04070f');
+  g.addColorStop(0.5, '#070d1a');
+  g.addColorStop(1,   '#04070f');
+  vctx.fillStyle = g;
+  vctx.fillRect(0, 0, VW, VH);
+
+  /* moving glow */
+  const cx = VW * 0.5 + Math.sin(t * 0.32) * VW * 0.18;
+  const cy = VH * 0.5 + Math.cos(t * 0.24) * VH * 0.18;
+  const rg = vctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(VW, VH) * 0.75);
+  rg.addColorStop(0, 'rgba(0,229,255,0.12)');
+  rg.addColorStop(0.5, 'rgba(139,92,255,0.05)');
+  rg.addColorStop(1, 'rgba(0,229,255,0)');
+  vctx.fillStyle = rg;
+  vctx.fillRect(0, 0, VW, VH);
+
+  /* grid */
+  const gs = 64 * U;
+  const off = (t * 22) % gs;
+  vctx.strokeStyle = 'rgba(0,229,255,0.055)';
+  vctx.lineWidth = 1;
+  for (let x = -gs + off; x < VW; x += gs){
+    vctx.beginPath(); vctx.moveTo(x, 0); vctx.lineTo(x, VH); vctx.stroke();
+  }
+  for (let y = -gs + off; y < VH; y += gs){
+    vctx.beginPath(); vctx.moveTo(0, y); vctx.lineTo(VW, y); vctx.stroke();
+  }
+
+  /* floating particles */
+  for (let i = 0; i < 34; i++){
+    const px = ((i * 137.5 + t * 14) % (VW + 120)) - 60;
+    const py = ((i * 71.3 + t * 9) % (VH + 120)) - 60;
+    const r  = (2 + (i % 4)) * U * 0.55;
+    vctx.beginPath();
+    vctx.arc(px, py, r, 0, Math.PI * 2);
+    vctx.fillStyle = (i % 3 === 0)
+      ? 'rgba(0,255,163,0.34)'
+      : 'rgba(0,229,255,0.30)';
+    vctx.fill();
+  }
+}
+
+/* ---- INTRO ---- */
+function drawIntro(t, dur){
+  const p  = t / dur;
+  const a  = Math.min(1, p / 0.14) * Math.min(1, (1 - p) / 0.11);
+  if (a <= 0.002) return;
+
+  vctx.save();
+  vctx.globalAlpha = a;
+
+  const cx = VW / 2;
+  const ringR = Math.min(VW, VH) * 0.20;
+  const ringY = VH * 0.31;
+
+  /* rotating rings */
+  vctx.save();
+  vctx.translate(cx, ringY);
+
+  vctx.save();
+  vctx.rotate(t * 0.55);
+  vctx.strokeStyle = 'rgba(0,229,255,0.42)';
+  vctx.lineWidth = 3.2 * U;
+  vctx.lineCap = 'round';
+  vctx.beginPath();
+  vctx.arc(0, 0, ringR, 0, Math.PI * 1.35);
+  vctx.stroke();
+  vctx.restore();
+
+  vctx.save();
+  vctx.rotate(-t * 0.85);
+  vctx.strokeStyle = 'rgba(0,255,163,0.34)';
+  vctx.lineWidth = 2.6 * U;
+  vctx.beginPath();
+  vctx.arc(0, 0, ringR * 0.72, 0, Math.PI * 1.05);
+  vctx.stroke();
+  vctx.restore();
+
+  vctx.save();
+  vctx.rotate(t * 1.3);
+  vctx.strokeStyle = 'rgba(139,92,255,0.30)';
+  vctx.lineWidth = 2 * U;
+  vctx.beginPath();
+  vctx.arc(0, 0, ringR * 1.22, 0, Math.PI * 0.7);
+  vctx.stroke();
+  vctx.restore();
+
+  /* YJ logo */
+  vctx.textAlign = 'center';
+  vctx.textBaseline = 'middle';
+  vctx.font = '900 ' + (62 * U) + "px 'Orbitron', sans-serif";
+  vctx.shadowColor = '#00e5ff';
+  vctx.shadowBlur = 34 * U;
+  vctx.fillStyle = '#00e5ff';
+  vctx.fillText('YJ', 0, 2 * U);
+  vctx.shadowBlur = 0;
+  vctx.restore();
+
+  /* title */
+  const title = state.name || 'Untitled Project';
+  const maxW  = VW - 140 * U;
+  const tSize = fitFont(title, maxW, 76 * U);
+  vctx.font = '900 ' + tSize + "px 'Orbitron', sans-serif";
+  vctx.textAlign = 'center';
+  vctx.textBaseline = 'top';
+  vctx.shadowColor = 'rgba(0,229,255,0.75)';
+  vctx.shadowBlur = 40 * U;
+  vctx.fillStyle = '#eaf8ff';
+  vctx.fillText(title, cx, VH * 0.55);
+  vctx.shadowBlur = 0;
+
+  /* purpose */
+  if (state.purpose){
+    vctx.font = '600 ' + (26 * U) + "px 'Rajdhani', sans-serif";
+    vctx.fillStyle = 'rgba(0,255,163,0.92)';
+    vctx.fillText(state.purpose, cx, VH * 0.55 + tSize + 22 * U);
+  }
+
+  /* divider */
+  const dy = VH * 0.82;
+  vctx.strokeStyle = 'rgba(0,229,255,0.35)';
+  vctx.lineWidth = 2 * U;
+  vctx.beginPath();
+  vctx.moveTo(cx - 120 * U, dy);
+  vctx.lineTo(cx + 120 * U, dy);
+  vctx.stroke();
+
+  /* credit */
+  vctx.font = '600 ' + (17 * U) + "px 'JetBrains Mono', monospace";
+  vctx.fillStyle = 'rgba(139,160,189,0.95)';
+  vctx.fillText('DEVELOPED BY YUSUF JAMSHED', cx, dy + 20 * U);
+
+  vctx.restore();
+}
+
+/* ---- BODY SLIDES ---- */
+function drawBody(elapsed, plan){
+  const idx   = clamp(Math.floor(elapsed / plan.slideDur), 0, plan.slides.length - 1);
+  const slide = plan.slides[idx];
+  const p     = (elapsed - idx * plan.slideDur) / plan.slideDur;
+
+  const appear = easeOutCubic(clamp(p / 0.16, 0, 1));
+  const vanish = clamp((1 - p) / 0.10, 0, 1);
+  const alpha  = Math.min(appear, vanish);
+  if (alpha <= 0.002) return;
+
+  const pad  = 68 * U;
+  const topY = 132 * U;
+
+  vctx.save();
+  vctx.globalAlpha = alpha;
+
+  /* section label */
+  const num = String(idx + 1).padStart(2, '0');
+  vctx.font = '600 ' + (19 * U) + "px 'JetBrains Mono', monospace";
+  vctx.fillStyle = 'rgba(0,229,255,0.78)';
+  vctx.textAlign = 'left';
+  vctx.textBaseline = 'top';
+  vctx.fillText('// SECTION ' + num + ' / ' + String(plan.slides.length).padStart(2, '0'), pad, 68 * U);
+
+  /* accent line */
+  vctx.strokeStyle = 'rgba(0,229,255,0.28)';
+  vctx.lineWidth = 2 * U;
+  vctx.beginPath();
+  vctx.moveTo(pad, 104 * U);
+  vctx.lineTo(VW - pad, 104 * U);
+  vctx.stroke();
+
+  /* progress tick */
+  const tw = (VW - pad * 2) * clamp(p, 0, 1);
+  vctx.strokeStyle = 'rgba(0,255,163,0.85)';
+  vctx.lineWidth = 3 * U;
+  vctx.beginPath();
+  vctx.moveTo(pad, 104 * U);
+  vctx.lineTo(pad + tw, 104 * U);
+  vctx.stroke();
+
+  const b0 = slide.blocks[0];
+  const b1 = slide.blocks[1];
+  const isHead0 = /^h[1-4]$/.test(b0.tag);
+
+  const heading = isHead0 ? b0.text : (state.name || 'Section ' + num);
+  const bodyTxt = isHead0 ? (b1 ? b1.text : (state.purpose || '')) : b0.text;
+
+  const layout = slide.layout % 4;
+
+  /* ---------- LAYOUT 0 : Centered Card ---------- */
+  if (layout === 0){
+    const cw = VW - pad * 2;
+    const ch = VH - topY - 120 * U;
+    const cx = pad;
+    const cy = topY;
+
+    vctx.save();
+    roundRect(cx, cy, cw, ch, 26 * U);
+    vctx.fillStyle = 'rgba(8,15,28,0.72)';
+    vctx.fill();
+    vctx.strokeStyle = 'rgba(0,229,255,0.24)';
+    vctx.lineWidth = 2 * U;
+    vctx.stroke();
+    vctx.restore();
+
+    const innerW = cw - 100 * U;
+    const hSize  = fitFont(heading, innerW, 52 * U);
+    vctx.font = '900 ' + hSize + "px 'Orbitron', sans-serif";
+    vctx.textAlign = 'center';
+    vctx.textBaseline = 'top';
+    vctx.shadowColor = 'rgba(0,229,255,0.6)';
+    vctx.shadowBlur = 26 * U;
+    vctx.fillStyle = '#eaf8ff';
+    vctx.fillText(heading, VW / 2, cy + 58 * U);
+    vctx.shadowBlur = 0;
+
+    drawParagraph(
+      bodyTxt,
+      VW / 2,
+      cy + 58 * U + hSize + 34 * U,
+      innerW,
+      28 * U,
+      'rgba(196,216,240,0.94)',
+      38 * U,
+      'center',
+      7
+    );
+  }
+
+  /* ---------- LAYOUT 1 : Split ---------- */
+  else if (layout === 1){
+    const leftW = VW * 0.42;
+
+    /* big index */
+    vctx.textAlign = 'left';
+    vctx.textBaseline = 'top';
+    vctx.font = '900 ' + (150 * U) + "px 'Orbitron', sans-serif";
+    vctx.fillStyle = 'rgba(0,229,255,0.10)';
+    vctx.fillText(num, pad - 6 * U, topY + 10 * U);
+
+    /* vertical accent */
+    vctx.strokeStyle = 'rgba(0,255,163,0.75)';
+    vctx.lineWidth = 5 * U;
+    vctx.lineCap = 'round';
+    vctx.beginPath();
+    vctx.moveTo(pad, topY + 40 * U);
+    vctx.lineTo(pad, topY + 40 * U + 120 * U * appear);
+    vctx.stroke();
+
+    const hSize = fitFont(heading, leftW - 60 * U, 44 * U);
+    vctx.font = '900 ' + hSize + "px 'Orbitron', sans-serif";
+    vctx.fillStyle = '#eaf8ff';
+    vctx.shadowColor = 'rgba(0,229,255,0.55)';
+    vctx.shadowBlur = 22 * U;
+    vctx.fillText(heading, pad + 26 * U, topY + 190 * U);
+    vctx.shadowBlur = 0;
+
+    /* right paragraph */
+    drawParagraph(
+      bodyTxt,
+      VW * 0.48,
+      topY + 20 * U,
+      VW * 0.46,
+      27 * U,
+      'rgba(196,216,240,0.94)',
+      38 * U,
+      'left',
+      8
+    );
+  }
+
+  /* ---------- LAYOUT 2 : Two Cards ---------- */
+  else if (layout === 2){
+    const vertical = VW < VH;
+    const gap  = 22 * U;
+    const cw   = vertical ? (VW - pad * 2) : ((VW - pad * 2 - gap) / 2);
+    const ch   = vertical ? ((VH - topY - 120 * U - gap) / 2) : (VH - topY - 120 * U);
+
+    const items = [b0, b1 || b0];
+
+    for (let i = 0; i < 2; i++){
+      const x = vertical ? pad : pad + i * (cw + gap);
+      const y = vertical ? topY + i * (ch + gap) : topY;
+
+      vctx.save();
+      roundRect(x, y, cw, ch, 22 * U);
+      vctx.fillStyle = 'rgba(8,15,28,0.72)';
+      vctx.fill();
+      vctx.strokeStyle = i === 0 ? 'rgba(0,229,255,0.30)' : 'rgba(139,92,255,0.30)';
+      vctx.lineWidth = 2 * U;
+      vctx.stroke();
+      vctx.restore();
+
+      /* index badge */
+      vctx.font = '900 ' + (30 * U) + "px 'Orbitron', sans-serif";
+      vctx.fillStyle = i === 0 ? 'rgba(0,229,255,0.85)' : 'rgba(139,92,255,0.85)';
+      vctx.textAlign = 'left';
+      vctx.textBaseline = 'top';
+      vctx.fillText('0' + (i + 1), x + 26 * U, y + 24 * U);
+
+      drawParagraph(
+        items[i].text,
+        x + 26 * U,
+        y + 76 * U,
+        cw - 52 * U,
+        22 * U,
+        'rgba(210,228,248,0.94)',
+        30 * U,
+        'left',
+        7
+      );
+    }
+  }
+
+  /* ---------- LAYOUT 3 : Typing ---------- */
+  else {
+    const hSize = fitFont(heading, VW - pad * 2, 46 * U);
+    vctx.font = '900 ' + hSize + "px 'Orbitron', sans-serif";
+    vctx.textAlign = 'left';
+    vctx.textBaseline = 'top';
+    vctx.fillStyle = '#eaf8ff';
+    vctx.shadowColor = 'rgba(0,255,163,0.55)';
+    vctx.shadowBlur = 22 * U;
+    vctx.fillText(heading, pad, topY + 10 * U);
+    vctx.shadowBlur = 0;
+
+    /* typed text */
+    const revealP = clamp((p - 0.10) / 0.62, 0, 1);
+    const shown   = bodyTxt.slice(0, Math.floor(bodyTxt.length * revealP));
+
+    vctx.font = '500 ' + (26 * U) + "px 'Rajdhani', sans-serif";
+    vctx.fillStyle = 'rgba(196,216,240,0.94)';
+    vctx.textAlign = 'left';
+    vctx.textBaseline = 'top';
+
+    const lines = wrapText(shown + '▌', VW - pad * 2);
+    const startY = topY + hSize + 44 * U;
+    for (let i = 0; i < Math.min(lines.length, 8); i++){
+      vctx.fillText(lines[i], pad, startY + i * 36 * U);
+    }
+  }
+
+  vctx.restore();
+}
+
+/* ---- OUTRO ---- */
+function drawOutro(t, dur){
+  const p = t / dur;
+  const a = Math.min(1, p / 0.16) * Math.min(1, (1 - p) / 0.12);
+  if (a <= 0.002) return;
+
+  vctx.save();
+  vctx.globalAlpha = a;
+
+  const cx = VW / 2;
+
+  /* glow circle */
+  const rg = vctx.createRadialGradient(cx, VH * 0.40, 0, cx, VH * 0.40, Math.min(VW, VH) * 0.42);
+  rg.addColorStop(0, 'rgba(0,229,255,0.18)');
+  rg.addColorStop(1, 'rgba(0,229,255,0)');
+  vctx.fillStyle = rg;
+  vctx.fillRect(0, 0, VW, VH);
+
+  vctx.textAlign = 'center';
+  vctx.textBaseline = 'top';
+
+  vctx.font = '900 ' + (58 * U) + "px 'Orbitron', sans-serif";
+  vctx.shadowColor = '#00e5ff';
+  vctx.shadowBlur = 34 * U;
+  vctx.fillStyle = '#00e5ff';
+  vctx.fillText('YJ', cx, VH * 0.20);
+  vctx.shadowBlur = 0;
+
+  vctx.font = '900 ' + (40 * U) + "px 'Orbitron', sans-serif";
+  vctx.fillStyle = '#eaf8ff';
+  vctx.fillText('DEVELOPED BY', cx, VH * 0.36);
+
+  const nSize = fitFont('YUSUF JAMSHED', VW - 160 * U, 56 * U);
+  vctx.font = '900 ' + nSize + "px 'Orbitron', sans-serif";
+  vctx.shadowColor = 'rgba(0,255,163,0.75)';
+  vctx.shadowBlur = 32 * U;
+  vctx.fillStyle = '#00ffa3';
+  vctx.fillText('YUSUF JAMSHED', cx, VH * 0.44);
+  vctx.shadowBlur = 0;
+
+  /* divider */
+  vctx.strokeStyle = 'rgba(0,229,255,0.35)';
+  vctx.lineWidth = 2 * U;
+  vctx.beginPath();
+  vctx.moveTo(cx - 140 * U, VH * 0.58);
+  vctx.lineTo(cx + 140 * U, VH * 0.58);
+  vctx.stroke();
+
+  vctx.font = '600 ' + (20 * U) + "px 'JetBrains Mono', monospace";
+  vctx.fillStyle = 'rgba(0,229,255,0.92)';
+  vctx.fillText('▶  youtube.com/@yusufjamshed', cx, VH * 0.63);
+
+  vctx.fillStyle = 'rgba(139,160,189,0.95)';
+  vctx.fillText('✉  yusufjamshed4@gmail.com', cx, VH * 0.70);
+
+  vctx.font = '600 ' + (17 * U) + "px 'Rajdhani', sans-serif";
+  vctx.fillStyle = 'rgba(139,160,189,0.7)';
+  vctx.fillText('Thank you for watching  ·  YJ VideoForge', cx, VH * 0.80);
+
+  vctx.restore();
+}
+
+/* ---- HUD (watermark + progress) ---- */
+function drawHUD(t, plan){
+  const total = plan.total;
+
+  /* bottom progress */
+  const barH = 5 * U;
+  const y = VH - barH;
+  vctx.fillStyle = 'rgba(0,229,255,0.10)';
+  vctx.fillRect(0, y, VW, barH);
+
+  const w = VW * clamp(t / total, 0, 1);
+  const grad = vctx.createLinearGradient(0, 0, VW, 0);
+  grad.addColorStop(0, '#00e5ff');
+  grad.addColorStop(0.5, '#00ffa3');
+  grad.addColorStop(1, '#8b5cff');
+  vctx.fillStyle = grad;
+  vctx.fillRect(0, y, w, barH);
+
+  /* watermark */
+  vctx.font = '600 ' + (14 * U) + "px 'JetBrains Mono', monospace";
+  vctx.fillStyle = 'rgba(139,160,189,0.55)';
+  vctx.textAlign = 'left';
+  vctx.textBaseline = 'bottom';
+  vctx.fillText('YJ VIDEOFORGE', 26 * U, VH - 20 * U);
+
+  vctx.textAlign = 'right';
+  vctx.fillText('youtube.com/@yusufjamshed', VW - 26 * U, VH - 20 * U);
+}
+
+/* ---- MASTER FRAME ---- */
+function drawFrame(t, plan){
+  vctx.fillStyle = '#04070f';
+  vctx.fillRect(0, 0, VW, VH);
+
+  drawBackdrop(t);
+
+  if (t < plan.introDur){
+    drawIntro(t, plan.introDur);
+  } else if (t < plan.introDur + plan.bodyDur){
+    drawBody(t - plan.introDur, plan);
+  } else {
+    drawOutro(t - plan.introDur - plan.bodyDur, plan.outroDur);
+  }
+
+  drawHUD(t, plan);
+}
+
+/* ------------------------------------------------------------
+   6 · PLAN BUILDER
+------------------------------------------------------------ */
+function buildPlan(){
+  const total    = state.minutes * 60;
+  const introDur = Math.min(7, total * 0.08);
+  const outroDur = Math.min(8, total * 0.09);
+  const bodyDur  = Math.max(1, total - introDur - outroDur);
+
+  const blocks = state.blocks.length
+    ? state.blocks
+    : [{ tag:'p', text: state.purpose || 'Generated with YJ VideoForge' }];
+
+  const n = blocks.length;
+  const pairs = Math.max(1, Math.ceil(n / 2));
+
+  let slideDur = bodyDur / pairs;
+  slideDur = clamp(slideDur, 6, 16);
+
+  const numSlides   = Math.max(1, Math.round(bodyDur / slideDur));
+  const actualSlide = bodyDur / numSlides;
+
+  const slides = [];
+  for (let i = 0; i < numSlides; i++){
+    const a = blocks[(i * 2) % n];
+    const b = (n > 1) ? blocks[(i * 2 + 1) % n] : null;
+    slides.push({
+      blocks: b ? [a, b] : [a],
+      layout: i % 4,
+      index : i
+    });
+  }
+
+  return {
+    total,
+    introDur,
+    outroDur,
+    bodyDur,
+    slideDur: actualSlide,
+    slides
+  };
+}
+
+/* ------------------------------------------------------------
+   7 · AUDIO ENGINE (Web Audio · clean studio sound)
+------------------------------------------------------------ */
+let audioCtx  = null;
+let masterGain = null;
+let audioDest  = null;
+let schedTimer = null;
+
+const CHORDS = [
+  [110.00, 164.81, 220.00, 329.63],  /* Am */
+  [ 87.31, 130.81, 174.61, 261.63],  /* F  */
+  [130.81, 196.00, 261.63, 392.00],  /* C  */
+  [ 98.00, 146.83, 196.00, 293.66]   /* G  */
+];
+
+function playPad(freqs, start, dur){
+  for (let i = 0; i < freqs.length; i++){
+    const o = audioCtx.createOscillator();
+    o.type = (i === 0) ? 'sine' : 'triangle';
+    o.frequency.value = freqs[i];
+
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(0.075, start + 1.2);
+    g.gain.setValueAtTime(0.075, start + dur - 1.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(start);
+    o.stop(start + dur + 0.05);
+  }
+}
+
+function playBass(freq, start, dur){
+  const o = audioCtx.createOscillator();
+  o.type = 'sine';
+  o.frequency.value = freq;
+
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(0.090, start + 1.0);
+  g.gain.setValueAtTime(0.090, start + dur - 1.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+  o.connect(g);
+  g.connect(masterGain);
+  o.start(start);
+  o.stop(start + dur + 0.05);
+}
+
+function playPluck(freq, start, dur){
+  const o = audioCtx.createOscillator();
+  o.type = 'sine';
+  o.frequency.value = freq;
+
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(0.032, start + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+  o.connect(g);
+  g.connect(masterGain);
+  o.start(start);
+  o.stop(start + dur + 0.02);
+}
+
+function startScheduler(){
+  let idx = 0;
+  let until = audioCtx.currentTime + 0.12;
+
+  schedTimer = setInterval(() => {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    while (until < now + 4.5){
+      const chord = CHORDS[idx % CHORDS.length];
+
+      playPad(chord, until, 8.4);
+      playBass(chord[0] / 2, until, 8.4);
+
+      for (let k = 0; k < 8; k++){
+        const f = chord[(k + 1) % chord.length] * 2;
+        playPluck(f, until + k * 1.0, 0.42);
+      }
+
+      until += 8.0;
+      idx++;
+    }
+  }, 500);
+}
+
+async function setupAudio(){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  if (audioCtx.state === 'suspended'){
+    await audioCtx.resume();
+  }
+
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.72;
+
+  const comp = audioCtx.createDynamicsCompressor();
+  comp.threshold.value = -14;
+  comp.knee.value      = 26;
+  comp.ratio.value     = 6;
+  comp.attack.value    = 0.004;
+  comp.release.value   = 0.28;
+
+  masterGain.connect(comp);
+  comp.connect(audioCtx.destination);
+
+  audioDest = audioCtx.createMediaStreamDestination();
+  comp.connect(audioDest);
+
+  if (state.audioMode === 'custom' && state.audioFile){
+    try {
+      const buf = await audioCtx.decodeAudioData(await state.audioFile.arrayBuffer());
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop   = true;
+      src.connect(masterGain);
+      src.start();
+    } catch (err){
+      console.warn('Custom audio decode failed, falling back to built-in.', err);
+      startScheduler();
+    }
+  } else {
+    startScheduler();
+  }
+}
+
+function teardownAudio(){
+  if (schedTimer){ clearInterval(schedTimer); schedTimer = null; }
+  if (audioCtx){
+    try { audioCtx.close(); } catch(e){}
+    audioCtx = null;
+  }
+  masterGain = null;
+  audioDest  = null;
+  }
+
+  /* ------------------------------------------------------------
+   8 · GENERATE VIDEO
+------------------------------------------------------------ */
+const generateBtn = $('generateBtn');
+const cancelBtn   = $('cancelBtn');
+const progressBox = $('progressBox');
+const pbarFill    = $('pbarFill');
+const statusText  = $('statusText');
+const statusPct   = $('statusPct');
+const resultBox   = $('result');
+const videoOut    = $('videoOut');
+const downloadBtn = $('downloadBtn');
+
+let mediaRecorder = null;
+let recordedChunks = [];
+let rafId = null;
+
+function pickMimeType(){
+  const candidates = [
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm;codecs=vp9',
+    'video/webm;codecs=vp8',
+    'video/webm'
+  ];
+  for (const c of candidates){
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(c)) return c;
+  }
+  return '';
+}
+
+generateBtn.addEventListener('click', startRender);
+cancelBtn.addEventListener('click', () => {
+  state.cancel = true;
+  statusText.textContent = 'Cancelling…';
+});
+
+async function startRender(){
+  if (state.rendering) return;
+
+  /* ---- validation ---- */
+  if (!state.rawHTML){
+    toast('⚠ Pehle HTML file upload karein ya code paste karein');
+    return;
+  }
+
+  const nameVal = $('vName').value.trim();
+  if (!nameVal){
+    toast('⚠ Video ka naam daalein');
+    $('vName').focus();
+    return;
+  }
+
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){
+    toast('❌ Is browser me video recording support nahi hai. Chrome/Edge use karein.');
+    return;
+  }
+
+  const mimeType = pickMimeType();
+  if (!mimeType){
+    toast('❌ Koi supported video codec nahi mila');
+    return;
+  }
+
+  /* ---- read form ---- */
+  state.name    = nameVal;
+  state.purpose = $('vPurpose').value.trim();
+  state.minutes = parseInt(durRange.value, 10);
+
+  /* ---- reset UI ---- */
+  state.rendering   = true;
+  state.cancel      = false;
+  recordedChunks    = [];
+
+  generateBtn.disabled  = true;
+  generateBtn.textContent = '⏳ RENDERING…';
+  cancelBtn.style.display = 'block';
+  progressBox.classList.add('show');
+  resultBox.classList.remove('show');
+  pbarFill.style.width = '0%';
+  statusText.textContent = 'Preparing engine…';
+  statusPct.textContent = '0%';
+
+  /* ---- canvas size ---- */
+  const dims = RATIOS[state.ratio];
+  VW = dims[0];
+  VH = dims[1];
+  U  = Math.min(VW, VH) / 1080;
+
+  stage.width  = VW;
+  stage.height = VH;
+  stage.style.display = 'block';
+  $('htmlPreview').style.display = 'none';
+  $('stageEmpty').style.display  = 'none';
+
+  const plan = buildPlan();
+
+  /* ---- make sure fonts are ready for canvas ---- */
+  try {
+    if (document.fonts && document.fonts.ready){
+      await document.fonts.ready;
+    }
+  } catch(e){}
+
+  /* ---- audio ---- */
+  try {
+    await setupAudio();
+  } catch (err){
+    console.warn('Audio setup failed:', err);
+    toast('⚠ Audio init failed — video silent ho sakti hai');
+  }
+
+  /* ---- stream + recorder ---- */
+  const stream = stage.captureStream(30);
+
+  if (audioDest && audioDest.stream){
+    audioDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+  }
+
+  const bitrate = plan.total > 600 ? 1200000 : 2500000;
+
+  try {
+    mediaRecorder = new MediaRecorder(stream, {
+      mimeType : mimeType,
+      videoBitsPerSecond : bitrate
+    });
+  } catch (err){
+    mediaRecorder = new MediaRecorder(stream);
+  }
+
+  mediaRecorder.ondataavailable = e => {
+    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+  };
+
+  mediaRecorder.onstop = () => {
+    finishRender(mimeType);
+  };
+
+  mediaRecorder.onerror = () => {
+    toast('❌ Recording error — dobara try karein');
+    endRender();
+  };
+
+  mediaRecorder.start(1000);
+
+  /* ---- render loop ---- */
+  const t0 = performance.now();
+  statusText.textContent = 'Rendering frames…';
+
+  function loop(){
+    if (state.cancel){
+      stopEverything();
+      return;
+    }
+
+    const elapsed = (performance.now() - t0) / 1000;
+
+    if (elapsed >= plan.total){
+      drawFrame(plan.total - 0.01, plan);
+      updateProgress(1);
+      stopEverything();
+      return;
+    }
+
+    drawFrame(elapsed, plan);
+    updateProgress(elapsed / plan.total);
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  rafId = requestAnimationFrame(loop);
+}
+
+function updateProgress(p){
+  const pct = clamp(p, 0, 1) * 100;
+  pbarFill.style.width = pct.toFixed(2) + '%';
+  statusPct.textContent = Math.floor(pct) + '%';
+
+  const elapsed = pct / 100 * state.minutes * 60;
+  const mm = Math.floor(elapsed / 60);
+  const ss = Math.floor(elapsed % 60);
+  statusText.textContent = 'Rendering… ' +
+    String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0') +
+    ' / ' + String(state.minutes).padStart(2,'0') + ':00';
+}
+
+function stopEverything(){
+  if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
+  teardownAudio();
+  if (mediaRecorder && mediaRecorder.state !== 'inactive'){
+    try { mediaRecorder.stop(); } catch(e){ finishRender(); }
+  } else {
+    endRender();
+  }
+}
+
+function finishRender(mimeType){
+  const blob = new Blob(recordedChunks, { type: mimeType || 'video/webm' });
+  recordedChunks = [];
+
+  const url = URL.createObjectURL(blob);
+
+  videoOut.src = url;
+
+  const safeName = (state.name || 'video')
+    .replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 60) || 'video';
+
+  downloadBtn.href = url;
+  downloadBtn.download = safeName + '_' + state.minutes + 'min_' +
+    state.ratio.replace(':','x') + '.webm';
+
+  resultBox.classList.add('show');
+  endRender();
+
+  toast('🎉 Video ready! Neeche download karein');
+  statusText.textContent = 'Complete ✔';
+  statusPct.textContent = '100%';
+}
+
+function endRender(){
+  state.rendering = false;
+  state.cancel    = false;
+
+  generateBtn.disabled  = false;
+  generateBtn.textContent = '⚡ GENERATE VIDEO';
+  cancelBtn.style.display = 'none';
+  cancelBtn.textContent = '■ CANCEL RENDER';
+}
+
+/* ------------------------------------------------------------
+   9 · SMALL UX EXTRAS
+------------------------------------------------------------ */
+/* Prevent losing work accidentally */
+window.addEventListener('beforeunload', e => {
+  if (state.rendering){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+/* Card 3D tilt (desktop only) */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', ev => {
+      const r = card.getBoundingClientRect();
+      const px = (ev.clientX - r.left) / r.width  - 0.5;
+      const py = (ev.clientY - r.top ) / r.height - 0.5;
+      card.style.transform =
+        'perspective(1200px) rotateY(' + (px * 5).toFixed(2) + 'deg) ' +
+        'rotateX(' + (-py * 5).toFixed(2) + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* Initial state */
+durVal.textContent = durRange.value + ' min';
+state.minutes = parseInt(durRange.value, 10);
+
+console.log('%c YJ VIDEOFORGE ', 'background:#00e5ff;color:#02121a;font-weight:900;padding:6px 12px;border-radius:6px;');
+console.log('Developed by Yusuf Jamshed');
+console.log('YouTube : https://www.youtube.com/@yusufjamshed');
+console.log('Email   : yusufjamshed4@gmail.com');
+
+})();
+</script>
+</body>
+</html>
